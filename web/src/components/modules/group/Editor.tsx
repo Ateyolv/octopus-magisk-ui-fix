@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Accordion, AccordionContent, AccordionItem } from '@/components/ui/accordion';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
 import { getModelIcon } from '@/lib/model-icons';
@@ -46,17 +46,33 @@ const PROTOCOL_TAGS = [
     { bit: Protocol.OpenAIImage, label: 'Image' },
 ];
 
-// FieldHelp 渲染配置字段的简短帮助提示。
-function FieldHelp({ text }: { text: string }) {
+// FieldHelp 用按钮触发 Popover：Tooltip 的 hover 触发在触屏设备上无法通过 tap 稳定打开。
+function FieldHelp({ text, label }: { text: string; label: string }) {
     return (
-        <Tooltip>
-            <TooltipTrigger asChild>
-                <HelpCircle className="size-4 cursor-help text-muted-foreground" />
-            </TooltipTrigger>
-            <TooltipContent side="top" sideOffset={10} align="center">
+        <Popover>
+            <PopoverTrigger asChild>
+                <button
+                    type="button"
+                    aria-label={label}
+                    className="inline-flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                    <HelpCircle className="size-4" aria-hidden="true" />
+                </button>
+            </PopoverTrigger>
+            <PopoverContent side="top" sideOffset={8} className="w-72 rounded-xl p-3 text-sm leading-relaxed">
                 {text}
-            </TooltipContent>
-        </Tooltip>
+            </PopoverContent>
+        </Popover>
+    );
+}
+
+function FieldHeading({ htmlFor, title, help }: { htmlFor: string; title: string; help: string }) {
+    const t = useTranslations('group');
+    return (
+        <div className="flex items-center gap-2">
+            <FieldLabel htmlFor={htmlFor}>{title}</FieldLabel>
+            <FieldHelp text={help} label={`${t('form.helpLabel')}: ${title}`} />
+        </div>
     );
 }
 
@@ -418,10 +434,7 @@ export function GroupEditor({
                             />
                         </Field>
                         <Field>
-                            <FieldLabel htmlFor="group-mode">
-                                {t('form.mode')}
-                                <FieldHelp text={t('form.modeHint')} />
-                            </FieldLabel>
+                            <FieldHeading htmlFor="group-mode" title={t('form.mode')} help={t('form.modeHint')} />
                             <Select
                                 value={mode}
                                 onValueChange={(value) => setMode(value as GroupMode)}
@@ -465,10 +478,7 @@ export function GroupEditor({
                         <TabsContent value="relay" className="min-h-0 overflow-y-auto px-1">
                             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                                 <Field>
-                                    <FieldLabel htmlFor="group-retry-count">
-                                        {t('form.retryCount')}
-                                        <FieldHelp text={t('form.retryCountHint')} />
-                                    </FieldLabel>
+                                    <FieldHeading htmlFor="group-retry-count" title={t('form.retryCount')} help={t('form.retryCountHint')} />
                                     <Input
                                         id="group-retry-count"
                                         type="number"
@@ -484,10 +494,7 @@ export function GroupEditor({
                                     />
                                 </Field>
                                 <Field>
-                                    <FieldLabel htmlFor="group-retry-interval">
-                                        {t('form.retryInterval')}
-                                        <FieldHelp text={t('form.retryIntervalHint')} />
-                                    </FieldLabel>
+                                    <FieldHeading htmlFor="group-retry-interval" title={t('form.retryInterval')} help={t('form.retryIntervalHint')} />
                                     <Input
                                         id="group-retry-interval"
                                         type="number"
@@ -503,10 +510,7 @@ export function GroupEditor({
                                     />
                                 </Field>
                                 <Field>
-                                    <FieldLabel htmlFor="group-non-stream-timeout">
-                                        {t('form.nonStreamTimeout')}
-                                        <FieldHelp text={t('form.nonStreamTimeoutHint')} />
-                                    </FieldLabel>
+                                    <FieldHeading htmlFor="group-non-stream-timeout" title={t('form.nonStreamTimeout')} help={t('form.nonStreamTimeoutHint')} />
                                     <Input
                                         id="group-non-stream-timeout"
                                         type="number"
@@ -522,10 +526,7 @@ export function GroupEditor({
                                     />
                                 </Field>
                                 <Field>
-                                    <FieldLabel htmlFor="group-stream-timeout">
-                                        {t('form.streamTimeout')}
-                                        <FieldHelp text={t('form.streamTimeoutHint')} />
-                                    </FieldLabel>
+                                    <FieldHeading htmlFor="group-stream-timeout" title={t('form.streamTimeout')} help={t('form.streamTimeoutHint')} />
                                     <Input
                                         id="group-stream-timeout"
                                         type="number"
@@ -541,10 +542,7 @@ export function GroupEditor({
                                     />
                                 </Field>
                                 <Field>
-                                    <FieldLabel htmlFor="group-stream-total-timeout">
-                                        {t('form.streamTotalTimeout')}
-                                        <FieldHelp text={t('form.streamTotalTimeoutHint')} />
-                                    </FieldLabel>
+                                    <FieldHeading htmlFor="group-stream-total-timeout" title={t('form.streamTotalTimeout')} help={t('form.streamTotalTimeoutHint')} />
                                     <Input
                                         id="group-stream-total-timeout"
                                         type="number"
@@ -560,10 +558,7 @@ export function GroupEditor({
                                     />
                                 </Field>
                                 <Field>
-                                    <FieldLabel htmlFor="group-cooldown">
-                                        {t('form.cooldown')}
-                                        <FieldHelp text={t('form.cooldownHint')} />
-                                    </FieldLabel>
+                                    <FieldHeading htmlFor="group-cooldown" title={t('form.cooldown')} help={t('form.cooldownHint')} />
                                     <Input
                                         id="group-cooldown"
                                         type="number"
@@ -579,10 +574,7 @@ export function GroupEditor({
                                     />
                                 </Field>
                                 <Field>
-                                    <FieldLabel htmlFor="group-affinity">
-                                        {t('form.affinity')}
-                                        <FieldHelp text={t('form.affinityHint')} />
-                                    </FieldLabel>
+                                    <FieldHeading htmlFor="group-affinity" title={t('form.affinity')} help={t('form.affinityHint')} />
                                     <Input
                                         id="group-affinity"
                                         type="number"
@@ -598,14 +590,19 @@ export function GroupEditor({
                                     />
                                 </Field>
                                 <Field className="md:col-span-2">
-                                    <label className="flex items-center gap-2 cursor-pointer">
-                                        <Switch
-                                            checked={relayConfig.reasoning_filter}
-                                            onCheckedChange={(checked) => setRelayConfig((prev) => ({ ...prev, reasoning_filter: checked }))}
+                                    <div className="flex items-center gap-2">
+                                        <label className="flex items-center gap-2 cursor-pointer">
+                                            <Switch
+                                                checked={relayConfig.reasoning_filter}
+                                                onCheckedChange={(checked) => setRelayConfig((prev) => ({ ...prev, reasoning_filter: checked }))}
+                                            />
+                                            <span className="text-sm">{t('form.reasoningFilter')}</span>
+                                        </label>
+                                        <FieldHelp
+                                            text={t('form.reasoningFilterHint')}
+                                            label={`${t('form.helpLabel')}: ${t('form.reasoningFilter')}`}
                                         />
-                                        <span className="text-sm">{t('form.reasoningFilter')}</span>
-                                        <FieldHelp text={t('form.reasoningFilterHint')} />
-                                    </label>
+                                    </div>
                                 </Field>
                             </div>
                         </TabsContent>

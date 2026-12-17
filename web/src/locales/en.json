@@ -285,6 +285,7 @@
         "info": {
             "title": "Version Info",
             "currentVersion": "Current Version",
+            "magiskManagedUpdate": "Updates are managed by the Magisk module.",
             "latestVersion": "Latest Version",
             "github": "GitHub Repository",
             "unknown": "Unknown",
@@ -372,6 +373,7 @@
         },
         "form": {
             "name": "Group Name",
+            "helpLabel": "View help",
             "mode": "Routing Mode",
             "modeHint": "Manual fixes one member; failover follows member order and switches on failures",
             "manual": "Manual",

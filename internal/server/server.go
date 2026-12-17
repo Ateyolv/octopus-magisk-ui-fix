@@ -1,8 +1,13 @@
 package server
 
 import (
+	"context"
+	"errors"
 	"fmt"
+	"net"
 	"net/http"
+	"strconv"
+	"time"
 
 	"github.com/bestruirui/octopus/internal/conf"
 	_ "github.com/bestruirui/octopus/internal/server/handlers"
@@ -14,9 +19,18 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-var httpSrv http.Server
+var httpSrv *http.Server
+
+const shutdownTimeout = 10 * time.Second
 
 func Start() error {
+	addr := net.JoinHostPort(conf.AppConfig.Server.Host, strconv.Itoa(conf.AppConfig.Server.Port))
+	// Bind synchronously: a port conflict must fail startup rather than leaving a
+	// process alive without an HTTP listener. Do this before consuming the routes.
+	listener, err := net.Listen("tcp", addr)
+	if err != nil {
+		return fmt.Errorf("listen on %s: %w", addr, err)
+	}
 	if conf.IsDebug() {
 		gin.SetMode(gin.DebugMode)
 	} else {
@@ -33,22 +47,40 @@ func Start() error {
 		r.Use(middleware.Logger())
 	}
 	r.Use(middleware.Cors())
+	// Register before the static middleware so readiness never depends on assets.
+	r.GET("/healthz", func(c *gin.Context) {
+		c.JSON(http.StatusOK, gin.H{"status": "ok", "version": conf.Version})
+	})
 	r.Use(middleware.StaticEmbed("/", static.StaticFS))
 
 	if err := router.RegisterAll(r); err != nil {
+		_ = listener.Close()
 		return err
 	}
 
-	httpSrv.Addr = fmt.Sprintf("%s:%d", conf.AppConfig.Server.Host, conf.AppConfig.Server.Port)
-	httpSrv.Handler = r
+	srv := &http.Server{Addr: listener.Addr().String(), Handler: r}
+	httpSrv = srv
 	go func() {
-		if err := httpSrv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
-			log.Errorf("http server listen and serve error: %v", err)
+		if err := srv.Serve(listener); err != nil && !errors.Is(err, http.ErrServerClosed) {
+			log.Errorf("http server serve error: %v", err)
 		}
 	}()
 	return nil
 }
 
 func Close() error {
-	return httpSrv.Close()
+	return shutdownServer(httpSrv, shutdownTimeout)
+}
+
+func shutdownServer(srv *http.Server, timeout time.Duration) error {
+	if srv == nil {
+		return nil
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), timeout)
+	defer cancel()
+	if err := srv.Shutdown(ctx); err != nil {
+		// A stalled or long-running stream must not block service termination forever.
+		return errors.Join(err, srv.Close())
+	}
+	return nil
 }

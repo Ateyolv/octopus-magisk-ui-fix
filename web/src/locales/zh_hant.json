@@ -284,7 +284,8 @@
         },
         "info": {
             "title": "版本資訊",
-            "currentVersion": "當前版本",
+            "currentVersion": "目前版本",
+            "magiskManagedUpdate": "此安裝包由 Magisk 管理更新。",
             "latestVersion": "最新版本",
             "github": "GitHub 倉庫",
             "unknown": "未知",
@@ -372,6 +373,7 @@
         },
         "form": {
             "name": "分組名稱",
+            "helpLabel": "查看幫助",
             "mode": "路由模式",
             "modeHint": "手動固定選中成員；故障轉移按成員順序並在失敗時切換",
             "manual": "手動",
