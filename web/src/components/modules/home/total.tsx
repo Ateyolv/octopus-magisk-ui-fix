@@ -63,7 +63,7 @@ export function Total() {
             ],
         },
         {
-            title: t('tokenStats'),
+            title: t('totalStats'),
             headerIcon: ChartColumnBig,
             items: [
                 { label: t('totalToken'), metric: stats?.total_token, icon: Bot, bgColor: 'bg-chart-1/10' },

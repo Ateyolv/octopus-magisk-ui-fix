@@ -6,7 +6,13 @@ cd "$ROOT"
 GO=${GO:-go}
 export GOTOOLCHAIN=${GOTOOLCHAIN:-go1.26.10}
 export ANDROID_API=28
-export VITE_APP_VERSION=v0.13.17.1-magisk.1
+BASE_APP_VERSION=${VITE_APP_VERSION:-v0.13.17.1-magisk.1}
+BUILD_COMMIT=$(git rev-parse --short=12 HEAD 2>/dev/null || true)
+if [ -n "$BUILD_COMMIT" ]; then
+    export VITE_APP_VERSION="$BASE_APP_VERSION-$BUILD_COMMIT"
+else
+    export VITE_APP_VERSION="$BASE_APP_VERSION"
+fi
 export VITE_GITHUB_REPO=https://github.com/xiaocqaq/octopus
 pnpm --dir web install --frozen-lockfile
 pnpm --dir web run build
