@@ -2,6 +2,9 @@ name: Build Magisk module
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - build/octopus-magisk-ui-fix
 
 permissions:
   contents: read
