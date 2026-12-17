@@ -48,7 +48,6 @@ type RequestState struct {
 	GroupID            int            `json:"group_id"`             // 承载本请求的分组 ID, 供界面按主键直接定位分组而不必按名称回查。
 	APIKeyName         string         `json:"api_key_name"`         // 发起请求时的 API Key 名称。
 	Usage              llm.Usage      `json:"usage"`                // 请求结束时写入的展示用量。
-	Cost               float64        `json:"cost"`                 // 请求结束时写入的累计费用。
 	OutputChars        int            `json:"output_chars"`         // 流式过程中按事件数量估算并实时累计的输出字符数, 仅用于界面展示, 不参与结算。
 
 	Round            int            `json:"round"`              // 最新一轮循环的递增序号, 人工中止按此匹配以免误杀下一轮。
@@ -316,8 +315,7 @@ func (r *RequestState) finishLocked(usage *llm.Usage) {
 	if usage != nil {
 		r.Usage = *usage
 	}
-	metrics := usageMetrics(r.TargetModel, usage)
-	r.Cost = metrics.InputCost + metrics.OutputCost
+	metrics := usageMetrics(usage)
 	r.Duration = time.Since(r.StartedAt)
 	metrics.WaitTime = r.Duration.Milliseconds()
 	if r.Status == StatusSuccess {
@@ -354,8 +352,8 @@ func (r *RequestState) finishLocked(usage *llm.Usage) {
 	}
 }
 
-// usageMetrics 将统一用量按模型单价转换为 Token 与费用统计; 无用量或价格时对应费用为零。
-func usageMetrics(modelName string, usage *llm.Usage) model.StatsMetrics {
+// usageMetrics 保留请求的 Token 与缓存统计；价格和费用功能已停用。
+func usageMetrics(usage *llm.Usage) model.StatsMetrics {
 	if usage == nil {
 		return model.StatsMetrics{}
 	}
@@ -365,17 +363,8 @@ func usageMetrics(modelName string, usage *llm.Usage) model.StatsMetrics {
 		cachedTokens = usage.PromptTokensDetails.CachedTokens
 		writeCachedTokens = usage.PromptTokensDetails.WriteCachedTokens
 	}
-	// 缓存命中的部分是输入的子集, 一并计入统计, 界面据此算命中率。
-	// 未知单价时费用为零, 但命中量仍要留下, 否则分组榜的缓存率会变成 0。
 	metrics.CachedToken = cachedTokens
 	metrics.CacheWriteToken = writeCachedTokens
-	price, err := op.LLMGet(modelName)
-	if err != nil {
-		return metrics
-	}
-	inputTokens := max(int64(0), usage.PromptTokens-cachedTokens-writeCachedTokens)
-	metrics.InputCost = (float64(inputTokens)*price.Input + float64(cachedTokens)*price.CacheRead + float64(writeCachedTokens)*price.CacheWrite) / 1_000_000
-	metrics.OutputCost = float64(usage.CompletionTokens) * price.Output / 1_000_000
 	return metrics
 }
 

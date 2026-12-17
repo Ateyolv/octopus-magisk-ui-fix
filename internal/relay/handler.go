@@ -305,7 +305,7 @@ func Forward(format llm.APIFormat) gin.HandlerFunc {
 				if result != nil {
 					failedUsage = result.usage
 				}
-				metrics := usageMetrics(channelModel.Name, failedUsage)
+				metrics := usageMetrics(failedUsage)
 				metrics.WaitTime = time.Since(roundStartedAt).Milliseconds()
 				metrics.RequestFailed = 1
 				_ = op.ChannelStatsUpdate(channel.ID, metrics)
@@ -356,7 +356,7 @@ func Forward(format llm.APIFormat) gin.HandlerFunc {
 					c.Header("Content-Type", "application/json")
 				}
 				// 非流式响应已有完整用量, 本轮渠道和成员统计可在提交前一次完成。
-				metrics := usageMetrics(channelModel.Name, result.usage)
+				metrics := usageMetrics(result.usage)
 				metrics.WaitTime = roundWaitTime
 				metrics.RequestSuccess = 1
 				_ = op.ChannelStatsUpdate(channel.ID, metrics)
@@ -485,7 +485,7 @@ func Forward(format llm.APIFormat) gin.HandlerFunc {
 				result.usage = meta.Usage
 			}
 			// 流式响应结束并聚合出用量后, 按最终结果完成本轮渠道和成员统计。
-			metrics := usageMetrics(channelModel.Name, result.usage)
+			metrics := usageMetrics(result.usage)
 			metrics.WaitTime = roundWaitTime
 			if err == nil {
 				metrics.RequestSuccess = 1

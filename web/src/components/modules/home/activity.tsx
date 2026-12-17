@@ -215,7 +215,6 @@ export function Activity() {
                         ['requestCount', day.formatted.request_count],
                         ['waitTime', day.formatted.wait_time],
                         ['totalToken', day.formatted.total_token],
-                        ['totalCost', day.formatted.total_cost],
                     ] as const).map(([labelKey, metric]) => `${t(labelKey)}: ${metric.formatted.value}${metric.formatted.unit}`).join(', ')
                     : t('noData');
 
@@ -291,7 +290,6 @@ export function Activity() {
                                     ['requestCount', tooltip.formatted.request_count],
                                     ['waitTime', tooltip.formatted.wait_time],
                                     ['totalToken', tooltip.formatted.total_token],
-                                    ['totalCost', tooltip.formatted.total_cost],
                                 ] as const).map(([labelKey, metric]) => (
                                     <Fragment key={labelKey}>
                                         <span className="wrap-break-word">{t(labelKey)}</span>

@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { IconButton } from '@/components/common/IconButton';
+import { HelpPopover } from '@/components/common/HelpPopover';
 import { useModelProbe } from './probe';
 import { addModelGrantKeys, grantKey, type ChannelFormState } from './state';
 
@@ -448,6 +449,7 @@ export function FormGrants({ state, setState, channelId, ensureSaved }: {
                     </IconButton>
                     <span className="ml-2 text-xs text-muted-foreground">{t('modelGroupColumn')}</span>
                     <span className="ml-auto min-w-0 truncate text-xs text-muted-foreground">chat / response / message / image</span>
+                    <HelpPopover label={t('protocolHelpLabel')} text={t('protocolHelp')} />
                     <GrantCells
                         state={state} setState={setState} models={isAllKeys ? state.models : visibleModels} keyNames={isAllKeys ? keyNames : [selectedKey]}
                         remove={isAllKeys ? () => setState({ ...state, models: [], grants: new Map() }) : () => {
@@ -462,7 +464,8 @@ export function FormGrants({ state, setState, channelId, ensureSaved }: {
                     <IconButton onClick={() => setExpanded(allExpanded ? new Set() : new Set(visibleModels))} disabled={visibleModels.length === 0} className="size-6" tip={allExpanded ? t('grantCollapseAll') : t('grantExpandAll')}>
                         {allExpanded ? <ChevronsDownUp className="size-3.5" /> : <ChevronsUpDown className="size-3.5" />}
                     </IconButton>
-                    <div className="ml-auto flex items-center">
+                    <div className="ml-auto flex items-center gap-1">
+                        <HelpPopover label={t('protocolHelpLabel')} text={t('protocolHelp')} />
                         <GrantCells
                             state={state} setState={setState} models={isAllKeys ? state.models : visibleModels} keyNames={isAllKeys ? keyNames : [selectedKey]}
                             remove={isAllKeys ? () => setState({ ...state, models: [], grants: new Map() }) : () => {

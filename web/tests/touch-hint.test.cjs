@@ -139,6 +139,47 @@ test('group member result and status hints use the touch-aware Tooltip', () => {
     }
 });
 
+test('four protocol grant cells have accessible help in all supported locales', () => {
+    const grantsPath = path.join(__dirname, '../src/components/modules/channel/FormGrants.tsx');
+    const grants = fs.readFileSync(grantsPath, 'utf8');
+    assert.match(grants, /<HelpPopover label=\{t\('protocolHelpLabel'\)\} text=\{t\('protocolHelp'\)\} \/>/);
+    assert.match(grants, /OpenAIChatCompletion[\s\S]*?OpenAIResponse[\s\S]*?AnthropicMessage[\s\S]*?OpenAIImage/);
+    for (const [filename, tokens] of [
+        ['zh_hans.json', ['Chat Completions', 'Responses', 'Anthropic Messages', 'Image']],
+        ['zh_hant.json', ['Chat Completions', 'Responses', 'Anthropic Messages', 'Image']],
+        ['en.json', ['Chat Completions', 'Responses', 'Anthropic Messages', 'Image']],
+    ]) {
+        const locale = JSON.parse(fs.readFileSync(path.join(__dirname, `../src/locales/${filename}`), 'utf8'));
+        assert.ok(locale.channel.form.protocolHelpLabel);
+        for (const token of tokens) assert.ok(locale.channel.form.protocolHelp.includes(token));
+    }
+});
+
+test('price management and monetary displays are absent from the web client', () => {
+    const root = path.join(__dirname, '../src');
+    for (const filename of [
+        'components/modules/setting/LLMPrice.tsx',
+        'components/modules/model/index.tsx',
+        'api/model.ts',
+    ]) assert.equal(fs.existsSync(path.join(root, filename)), false, `${filename} should be removed`);
+
+    for (const filename of [
+        'components/modules/home/total.tsx',
+        'components/modules/home/chart.tsx',
+        'components/modules/home/rank.tsx',
+        'components/modules/home/activity.tsx',
+        'components/modules/channel/Card.tsx',
+        'components/modules/channel/Stats.tsx',
+        'components/modules/log/Item.tsx',
+        'components/modules/setting/APIKey.tsx',
+        'components/modules/apikey-dashboard/index.tsx',
+    ]) {
+        const source = fs.readFileSync(path.join(root, filename), 'utf8');
+        assert.doesNotMatch(source, /total_cost|input_cost|output_cost|totalCost|inputCost|outputCost|max_cost|maxCost|DollarSign|formatMoney/,
+            `${filename} must not render money or price limits`);
+    }
+});
+
 test('IconButton uses tip as fallback accessible name without overriding explicit names', () => {
     const iconButton = fs.readFileSync(path.join(__dirname, '../src/components/common/IconButton.tsx'), 'utf8');
     assert.match(iconButton, /aria-label=\{props\['aria-label'\] \?\? \(tip \|\| undefined\)\}/);

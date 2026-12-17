@@ -18,7 +18,7 @@ export function HelpPopover({ text, label }: { text: ReactNode; label: string })
             <PopoverContent
                 side="top"
                 sideOffset={8}
-                className="w-72 max-w-[calc(100vw-2rem)] max-h-[var(--radix-popover-content-available-height)] overflow-y-auto rounded-xl p-3 text-sm leading-relaxed wrap-anywhere"
+                className="w-72 max-w-[calc(100vw-2rem)] max-h-[var(--radix-popover-content-available-height)] overflow-y-auto whitespace-pre-line rounded-xl p-3 text-sm leading-relaxed wrap-anywhere"
             >
                 {text}
             </PopoverContent>

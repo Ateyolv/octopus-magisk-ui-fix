@@ -33,7 +33,6 @@ export interface RelayLogOverview {
     group_id: number;
     api_key_name: string;
     usage: RelayUsage;
-    cost: number;
     output_chars: number;
     round: number;
     round_started_at: string;

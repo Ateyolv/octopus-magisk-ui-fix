@@ -27,8 +27,7 @@ Coverage:
 - Health readiness with `{status: "ok", version: string}`; unauthenticated
   management and model endpoints rejected; `admin/admin` rejected when a random
   `OCTOPUS_INITIAL_ADMIN_PASSWORD_FILE` is provisioned.
-- True management payloads create model prices, channels, channel grants,
-  failover groups and an API key.
+- True management payloads create channels, channel grants, failover groups and an API key.
 - All 3 client protocols (OpenAI Chat, OpenAI Responses, Anthropic Messages)
   against each of 3 mock upstream protocols, for JSON and SSE: 18 relay requests.
   The mock checks model mapping, prompt preservation, authentication and

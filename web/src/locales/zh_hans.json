@@ -25,11 +25,8 @@
         "requestCount": "请求次数",
         "timeConsumed": "消耗时间",
         "totalToken": "消耗词元",
-        "totalCost": "消耗费用",
         "inputTokens": "输入词元",
-        "inputCost": "输入费用",
         "outputTokens": "输出词元",
-        "outputCost": "输出费用",
         "successRequests": "成功请求",
         "failedRequests": "失败请求",
         "expireAt": "过期时间",
@@ -42,7 +39,6 @@
         "home": "主页",
         "channel": "渠道",
         "group": "分组",
-        "model": "价格",
         "log": "日志",
         "setting": "设置",
         "probe": "模型监控"
@@ -69,11 +65,6 @@
                     "all": "全部分组",
                     "withMembers": "有成员",
                     "empty": "空分组"
-                },
-                "model": {
-                    "all": "全部模型",
-                    "priced": "已配置价格",
-                    "free": "未配置价格"
                 }
             }
         }
@@ -87,7 +78,6 @@
     },
     "home": {
         "metric": {
-            "cost": "金额",
             "count": "次数",
             "tokens": "词元"
         },
@@ -96,28 +86,20 @@
             "requestCount": "请求次数",
             "waitTime": "消耗时间",
             "totalToken": "消耗词元",
-            "totalCost": "消耗费用",
             "noData": "无数据"
         },
         "total": {
             "requestStats": "请求统计",
-            "totalStats": "全部统计",
-            "inputStats": "输入统计",
-            "cacheRate": "缓存命中率",
-            "outputStats": "输出统计",
             "requestCount": "请求次数",
             "timeConsumed": "消耗时间",
             "totalToken": "消耗词元",
-            "totalCost": "消耗费用",
             "inputTokens": "输入词元",
-            "inputCost": "输入费用",
             "outputTokens": "输出词元",
-            "outputCost": "输出费用"
+            "totalStats": "词元统计"
         },
         "chart": {
             "title": "趋势",
             "totalRequests": "请求次数",
-            "totalCost": "消费金额",
             "totalTokens": "词元消耗",
             "timePeriod": "时间周期",
             "period": {
@@ -132,8 +114,8 @@
             "group": "分组",
             "sinceEnabled": "仅统计本功能启用后的请求",
             "noData": "暂无排行数据",
-            "cacheRate": "缓存命中率",
-            "successRate": "成功率"
+            "successRate": "成功率",
+            "cacheRate": "缓存命中率"
         }
     },
     "setting": {
@@ -198,8 +180,6 @@
                 "name": "名称",
                 "value": "密钥值",
                 "valuePlaceholder": "留空自动生成",
-                "maxCost": "最大金额",
-                "maxCostPlaceholder": "请输入金额",
                 "unlimited": "无限制",
                 "expireAt": "过期日期",
                 "selectDate": "选择日期",
@@ -217,8 +197,6 @@
                 "noData": "暂无统计数据",
                 "inputToken": "输入词元",
                 "outputToken": "输出词元",
-                "inputCost": "输入费用",
-                "outputCost": "输出费用",
                 "requestSuccess": "成功请求",
                 "requestFailed": "失败请求"
             },
@@ -229,33 +207,6 @@
                 "updateError": "API 密钥更新失败",
                 "deleteSuccess": "API 密钥删除成功",
                 "deleteError": "API 密钥删除失败"
-            }
-        },
-        "llmPrice": {
-            "title": "模型价格",
-            "manage": "价格管理",
-            "updateInterval": {
-                "label": "自动更新间隔（小时）",
-                "placeholder": "请输入间隔（小时）"
-            },
-            "manualUpdate": {
-                "label": "手动更新价格",
-                "button": "立即更新",
-                "updating": "更新中..."
-            },
-            "lastUpdate": "上次更新",
-            "neverUpdated": "从未更新",
-            "updateSuccess": "价格更新成功",
-            "updateFailed": "价格更新失败",
-            "rebuild": {
-                "label": "重建价格数据",
-                "description": "重新匹配并清理模型价格\n会重置手动设置的价格",
-                "button": "重建",
-                "cancel": "取消",
-                "confirm": "确认重建",
-                "rebuilding": "重建中...",
-                "success": "价格数据重建成功，共处理 {count} 个模型",
-                "failed": "价格数据重建失败"
             }
         },
         "account": {
@@ -404,40 +355,6 @@
             "clear": "清空"
         }
     },
-    "model": {
-        "create": {
-            "name": "模型名称",
-            "input": "输入价格",
-            "output": "输出价格",
-            "cacheRead": "缓存读取",
-            "cacheWrite": "缓存写入",
-            "cancel": "取消",
-            "submit": "创建",
-            "submitting": "创建中..."
-        },
-        "toast": {
-            "updated": "模型价格已更新",
-            "updateFailed": "更新失败",
-            "deleted": "模型已删除",
-            "deleteFailed": "删除失败"
-        },
-        "card": {
-            "inputCache": "输入/缓存",
-            "outputCache": "输出/缓存",
-            "edit": "编辑",
-            "delete": "删除"
-        },
-        "overlay": {
-            "cancel": "取消",
-            "deleting": "删除中...",
-            "confirmDelete": "确认删除",
-            "input": "输入",
-            "output": "输出",
-            "cacheRead": "缓存读取",
-            "cacheWrite": "缓存写入",
-            "save": "保存"
-        }
-    },
     "log": {
         "list": {
             "empty": "暂无日志",
@@ -483,7 +400,6 @@
             "cancelFailed": "取消当前请求失败",
             "waitingChannelSelection": "正在等待选择渠道",
             "firstToken": "首字耗时：从请求到达到首字输出，包含重试",
-            "cacheRate": "缓存命中率",
             "waitingResponse": "正在等待上游响应",
             "responseStreaming": "上游已响应，流式传输正在进行"
         }
@@ -491,7 +407,6 @@
     "channel": {
         "card": {
             "requestCount": "请求次数",
-            "totalCost": "总成本",
             "model": "模型",
             "successRequests": "成功请求",
             "failedRequests": "失败请求",
@@ -503,11 +418,9 @@
         "stats": {
             "totalRequests": "总请求",
             "totalToken": "总词元",
-            "totalCost": "总成本",
             "avgWaitTime": "等待时间",
             "models": "模型",
             "noModels": "暂未选择模型",
-            "sortByCost": "金额",
             "sortByCount": "次数",
             "sortByTokens": "词元",
             "edit": "编辑",
@@ -587,6 +500,8 @@
             "modelRemove": "移除模型",
             "grantRemove": "移除该凭据的授权",
             "grantAllKeys": "全部凭据",
+            "protocolHelpLabel": "接口协议说明",
+            "protocolHelp": "四格分别是 Chat Completions（常规聊天）、Responses（OpenAI 新版响应接口）、Anthropic Messages（Anthropic 消息接口）、Image（图片生成/编辑）。勾选表示此模型与凭据可使用该上游接口；只勾上游 Key 实际支持的协议。图片接口仅同协议转发，不会转换成聊天接口。",
             "modelNoneForKey": "该凭据暂无已授权模型",
             "grantClearCurrentKey": "清除该凭据的全部授权"
         }

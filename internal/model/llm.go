@@ -1,5 +1,7 @@
 package model
 
+// LLMPrice and LLMInfo are legacy persistence shapes retained so existing
+// database rows and backups remain readable. Runtime pricing is disabled.
 type LLMPrice struct {
 	Input      float64 `json:"input"`
 	Output     float64 `json:"output"`

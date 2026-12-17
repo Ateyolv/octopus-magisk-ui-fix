@@ -14,6 +14,7 @@ var apiKeyCache = cache.New[int, model.APIKey](16)
 var apiKeyIDMap = cache.New[string, int](16)
 
 func APIKeyCreate(key *model.APIKey, ctx context.Context) error {
+	key.MaxCost = 0
 	if err := db.GetDB().WithContext(ctx).Create(key).Error; err != nil {
 		return fmt.Errorf("failed to create API key: %w", err)
 	}
@@ -30,6 +31,8 @@ func APIKeyUpdate(key *model.APIKey, ctx context.Context) error {
 	if key.APIKey == "" {
 		key.APIKey = existing.APIKey
 	}
+	// Cost quotas are disabled; preserve the legacy DB value without enforcing it.
+	key.MaxCost = existing.MaxCost
 	if err := db.GetDB().WithContext(ctx).Save(key).Error; err != nil {
 		return fmt.Errorf("failed to update API key: %w", err)
 	}

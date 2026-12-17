@@ -1,8 +1,8 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
-// 首页各处共用的统计维度: 金额, 次数, 词元。
-export type MetricKey = 'cost' | 'count' | 'tokens';
+// 首页各区块可选的非金额统计维度: 次数, 词元。
+export type MetricKey = 'count' | 'tokens';
 
 // RankSort 是排行榜当前的排序维度与方向; desc 为真表示由大到小。
 // 两个排行榜各自持有一份: 点表头切换维度, 再点同一列翻转方向。
@@ -44,12 +44,40 @@ interface HomeViewState {
     setChannelNameHidden: (value: boolean) => void;
 }
 
+type PersistedHomeViewState = Partial<Pick<
+    HomeViewState,
+    'channelRankSort' | 'groupRankSort' | 'chartMetricType' | 'chartPeriod'
+>>;
+
+// V1 removed monetary home metrics. Move an old cost selection to request count,
+// retaining a valid sort direction and period instead of hydrating an invalid key.
+function migrateHomeViewState(persistedState: unknown): PersistedHomeViewState {
+    const state = (typeof persistedState === 'object' && persistedState !== null)
+        ? persistedState as Record<string, unknown>
+        : {};
+    const migrateSort = (value: unknown): RankSort => {
+        const sort = (typeof value === 'object' && value !== null) ? value as Record<string, unknown> : {};
+        return {
+            key: sort.key === 'tokens' ? 'tokens' : 'count',
+            desc: typeof sort.desc === 'boolean' ? sort.desc : true,
+        };
+    };
+    const period = state.chartPeriod;
+
+    return {
+        channelRankSort: migrateSort(state.channelRankSort),
+        groupRankSort: migrateSort(state.groupRankSort),
+        chartMetricType: state.chartMetricType === 'tokens' ? 'tokens' : 'count',
+        chartPeriod: period === '7' || period === '30' || period === 'all' ? period : '1',
+    };
+}
+
 export const useHomeViewStore = create<HomeViewState>()(
     persist(
         (set) => ({
-            channelRankSort: { key: 'cost', desc: true },
-            groupRankSort: { key: 'cost', desc: true },
-            chartMetricType: 'cost',
+            channelRankSort: { key: 'count', desc: true },
+            groupRankSort: { key: 'count', desc: true },
+            chartMetricType: 'count',
             chartPeriod: '1',
             isChannelNameHidden: false,
             setChannelRankSort: (value) => set({ channelRankSort: value }),
@@ -61,6 +89,8 @@ export const useHomeViewStore = create<HomeViewState>()(
         {
             name: 'home-view-options-storage',
             storage: createJSONStorage(() => localStorage),
+            version: 1,
+            migrate: migrateHomeViewState,
             partialize: (state) => ({
                 channelRankSort: state.channelRankSort,
                 groupRankSort: state.groupRankSort,

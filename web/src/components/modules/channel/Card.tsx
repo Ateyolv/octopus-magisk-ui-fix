@@ -6,7 +6,7 @@ import {
     MorphingDialogDescription,
 } from '@/components/ui/morphing-dialog';
 import { AnimatePresence, motion } from 'motion/react';
-import { CheckCircle2, DollarSign, Layers, MessageSquare, XCircle } from 'lucide-react';
+import { CheckCircle2, Layers, MessageSquare, XCircle } from 'lucide-react';
 import { type ChannelStatsFormatted, useEnableChannel } from '@/api/channel';
 import { usePageActionsStore } from '@/components/common/PageActions';
 import { ChannelStats } from './Stats';
@@ -33,13 +33,12 @@ export function Card({ channel }: { channel: ChannelStatsFormatted }) {
         { icon: <Layers className="size-4 shrink-0 text-primary" />, label: t('model'), value: channel.models.length },
         { icon: <CheckCircle2 className="size-4 shrink-0 text-emerald-500" />, label: t('successRequests'), value: metrics.request_success.formatted.value },
         { icon: <XCircle className="size-4 shrink-0 text-destructive" />, label: t('failedRequests'), value: metrics.request_failed.formatted.value },
-        { icon: <DollarSign className="size-4 shrink-0 text-primary" />, label: t('totalCost'), value: metrics.total_cost.formatted.value, unit: metrics.total_cost.formatted.unit },
     ];
 
     // 网格布局的统计项
-    const gridMetrics = [
+    const gridMetrics: { icon: React.ReactNode; label: string; metric?: typeof metrics.request_count; value?: number }[] = [
         { icon: <MessageSquare className="size-4 shrink-0 text-primary" />, label: t('requestCount'), metric: metrics.request_count },
-        { icon: <DollarSign className="size-4 shrink-0 text-primary" />, label: t('totalCost'), metric: metrics.total_cost },
+        { icon: <Layers className="size-4 shrink-0 text-chart-3" />, label: t('model'), value: channel.models.length },
     ];
 
     const handleEnableChange = (checked: boolean) => {
@@ -99,15 +98,17 @@ export function Card({ channel }: { channel: ChannelStatsFormatted }) {
                         </dl>
                     ) : (
                         <dl className="grid grid-cols-1 gap-3">
-                            {gridMetrics.map(({ icon, label, metric }) => (
+                            {gridMetrics.map(({ icon, label, metric, value }) => (
                                 <div key={label} className="rounded-2xl border border-border/70 bg-background/80 p-2">
                                     <dt className="flex items-center gap-1.5 text-xs text-muted-foreground">
                                         {icon}
                                         <span className="truncate">{label}</span>
                                     </dt>
                                     <dd className="mt-1 text-right text-xl font-bold">
-                                        {metric.formatted.value}
-                                        <span className="ml-1 text-xs font-normal text-muted-foreground">{metric.formatted.unit}</span>
+                                        {metric ? <>
+                                            {metric.formatted.value}
+                                            <span className="ml-1 text-xs font-normal text-muted-foreground">{metric.formatted.unit}</span>
+                                        </> : value}
                                     </dd>
                                 </div>
                             ))}
