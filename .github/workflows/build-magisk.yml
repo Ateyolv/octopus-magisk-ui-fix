@@ -73,7 +73,7 @@ jobs:
         run: |
           set -euo pipefail
           OCTOPUS_BINARY_OUT=build/android-arm64/octopus sh packaging/rebuild.sh
-          pnpm --dir web run test:group-help
+          pnpm --dir web run test:touch-help
           git restore --source=HEAD -- static/out/README.md
 
       - name: Verify Android ELF and 16 KiB page alignment

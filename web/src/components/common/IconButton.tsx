@@ -15,6 +15,8 @@ export function IconButton({ tip, asChild, className, ...props }: ComponentProps
     const button = (
         <Comp
             type={asChild ? undefined : 'button'}
+            aria-label={props['aria-label'] ?? (tip || undefined)}
+            aria-hidden={tip && props.disabled ? true : undefined}
             className={cn(
                 'inline-flex items-center justify-center text-muted-foreground transition-colors hover:text-foreground disabled:pointer-events-none disabled:opacity-50',
                 className,
@@ -24,9 +26,14 @@ export function IconButton({ tip, asChild, className, ...props }: ComponentProps
     );
 
     if (!tip) return button;
+    const trigger = props.disabled ? (
+        <span role="button" aria-disabled="true" aria-label={props['aria-label'] ?? tip} tabIndex={0} className="inline-flex cursor-not-allowed">
+            <span className="pointer-events-none">{button}</span>
+        </span>
+    ) : button;
     return (
         <Tooltip>
-            <TooltipTrigger asChild>{button}</TooltipTrigger>
+            <TooltipTrigger asChild>{trigger}</TooltipTrigger>
             <TooltipContent>{tip}</TooltipContent>
         </Tooltip>
     );

@@ -7,6 +7,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build",
     "test:group-help": "node --test tests/group-editor-help.test.cjs",
+    "test:touch-help": "node --test tests/group-editor-help.test.cjs tests/touch-hint.test.cjs",
     "preview": "vite preview",
     "lint": "eslint"
   },

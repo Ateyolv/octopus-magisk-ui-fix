@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'use-intl';
-import { Monitor, Globe, Clock, Shield, Filter, HelpCircle, X } from 'lucide-react';
+import { Monitor, Globe, Clock, Shield, Filter, X } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { HelpPopover } from '@/components/common/HelpPopover';
 import { useSettingList, useSetSetting, SettingKey } from '@/api/setting';
 import { toast } from 'sonner';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 
 export function SettingSystem() {
     const t = useTranslations('setting');
@@ -164,14 +164,7 @@ export function SettingSystem() {
                 <div className="flex items-center gap-3">
                     <Filter className="h-5 w-5 text-muted-foreground" />
                     <span className="text-sm font-medium">{t('modelFilter.label')}</span>
-                    <Tooltip>
-                        <TooltipTrigger asChild>
-                            <HelpCircle className="size-4 text-muted-foreground cursor-help" />
-                        </TooltipTrigger>
-                        <TooltipContent side="top" sideOffset={10} align="center">
-                            {t('modelFilter.hint')}
-                        </TooltipContent>
-                    </Tooltip>
+                    <HelpPopover label={`${t('helpLabel')}: ${t('modelFilter.label')}`} text={t('modelFilter.hint')} />
                 </div>
                 <Input
                     value={modelFilter}
@@ -187,16 +180,10 @@ export function SettingSystem() {
                 <div className="flex items-center gap-3">
                     <Shield className="h-5 w-5 text-muted-foreground" />
                     <span className="text-sm font-medium">{t('corsAllowOrigins.label')}</span>
-                    <Tooltip>
-                        <TooltipTrigger asChild>
-                            <HelpCircle className="size-4 text-muted-foreground cursor-help" />
-                        </TooltipTrigger>
-                        <TooltipContent side="top" sideOffset={10} align="center">
-                            {t('corsAllowOrigins.hint')}
-                            <br />
-                            {t('corsAllowOrigins.example')}
-                        </TooltipContent>
-                    </Tooltip>
+                    <HelpPopover
+                        label={`${t('helpLabel')}: ${t('corsAllowOrigins.label')}`}
+                        text={<div className="space-y-2"><p>{t('corsAllowOrigins.hint')}</p><p>{t('corsAllowOrigins.example')}</p></div>}
+                    />
                 </div>
                 <Popover>
                     <PopoverTrigger asChild>

@@ -92,6 +92,7 @@
             "tokens": "词元"
         },
         "activity": {
+            "title": "请求活动",
             "requestCount": "请求次数",
             "waitTime": "消耗时间",
             "totalToken": "消耗词元",
@@ -138,6 +139,7 @@
     "setting": {
         "appearance": "外观",
         "system": "系统",
+        "helpLabel": "查看帮助",
         "theme": {
             "label": "主题",
             "light": "浅色",

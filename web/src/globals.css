@@ -3,6 +3,19 @@
 
 @custom-variant dark (&:is(.dark *, html.dark *));
 
+.activity-heatmap {
+  --activity-cell-size: 0.875rem;
+  grid-template-columns: repeat(54, var(--activity-cell-size));
+  grid-template-rows: repeat(7, var(--activity-cell-size));
+  grid-auto-flow: column;
+}
+
+@media (pointer: coarse) {
+  .activity-heatmap {
+    --activity-cell-size: 1.5rem;
+  }
+}
+
 :root {
   --background: oklch(0.9331 0.0081 98.8844);
   --foreground: oklch(0.3514 0.0250 84.4589);

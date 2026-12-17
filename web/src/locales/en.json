@@ -92,6 +92,7 @@
             "tokens": "Tokens"
         },
         "activity": {
+            "title": "Request activity",
             "requestCount": "Requests",
             "waitTime": "Time Consumed",
             "totalToken": "Tokens Used",
@@ -138,6 +139,7 @@
     "setting": {
         "appearance": "Appearance",
         "system": "System",
+        "helpLabel": "View help",
         "theme": {
             "label": "Theme",
             "light": "Light",

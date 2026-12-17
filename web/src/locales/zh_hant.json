@@ -92,6 +92,7 @@
             "tokens": "詞元"
         },
         "activity": {
+            "title": "請求活動",
             "requestCount": "請求次數",
             "waitTime": "消耗時間",
             "totalToken": "消耗詞元",
@@ -138,6 +139,7 @@
     "setting": {
         "appearance": "外觀",
         "system": "系統",
+        "helpLabel": "查看幫助",
         "theme": {
             "label": "主題",
             "light": "淺色",
