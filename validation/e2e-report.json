@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "started_at": "2026-12-18T07:08:38.695349+00:00",
-  "finished_at": "2026-12-18T07:08:43.302174+00:00",
-  "binary": "/tmp/octopus-linux-arm64-final-bc43030",
-  "binary_sha256": "e40c2acb7fa73f89fce6772c569122fefcd812339c5981d89a697d4f21207203",
+  "started_at": "2026-12-18T08:31:31.535471+00:00",
+  "finished_at": "2026-12-18T08:31:35.319690+00:00",
+  "binary": "/tmp/octopus-linux-arm64-final-b5a7dc2",
+  "binary_sha256": "d12ee63a2e9744c6738fe7bfff88534e8543762e2ed3c709cee4b0e347420584",
   "host_platform": "Linux-4.14.356-openela-rc1-PooWeR-aarch64-with-glibc2.39",
   "scope": "Linux ARM64 isolated process E2E; no native Android/Magisk installation validation",
   "result": "pass",
@@ -17,7 +17,7 @@
       "name": "linux_arm64_binary",
       "status": "pass",
       "evidence": {
-        "sha256": "e40c2acb7fa73f89fce6772c569122fefcd812339c5981d89a697d4f21207203",
+        "sha256": "d12ee63a2e9744c6738fe7bfff88534e8543762e2ed3c709cee4b0e347420584",
         "elf": "Linux AArch64",
         "host": "aarch64"
       },
@@ -29,19 +29,19 @@
       "evidence": {
         "runtime_isolation": true,
         "mock_host": "127.0.0.1",
-        "gateway_port": 44033,
-        "mock_port": 46597
+        "gateway_port": 48609,
+        "mock_port": 35019
       },
-      "duration_seconds": 0.01
+      "duration_seconds": 0.012
     },
     {
       "name": "initial_start_healthz",
       "status": "pass",
       "evidence": {
         "status": 200,
-        "version": "v0.13.17.1-magisk.5-bc4303040ed5"
+        "version": "v0.13.17.1-magisk.5-b5a7dc2"
       },
-      "duration_seconds": 0.206
+      "duration_seconds": 0.208
     },
     {
       "name": "initial_web_assets_identity_and_gzip",
@@ -65,9 +65,9 @@
             "sha256": "b4012575c8a722195ebf52e826375013bdf0090f7fde3c232057731fce2f5e5e"
           },
           {
-            "path": "/assets/index-DOTRx5KF.js",
+            "path": "/assets/index-CA5ucORh.js",
             "bytes": 363088,
-            "sha256": "01c5306295cb219371b2ff353e1c6825be1c878c9cc4f0a53121f35d4ab1586b"
+            "sha256": "67a82bf7992646bc9d325832e6fd0c6840a0bb26caaa1203d652417d08a76618"
           },
           {
             "path": "/favicon.ico",
@@ -82,7 +82,7 @@
         ],
         "external_references_not_fetched": []
       },
-      "duration_seconds": 0.057
+      "duration_seconds": 0.054
     },
     {
       "name": "unauthenticated_management_rejected",
@@ -117,7 +117,7 @@
           "status": 401
         }
       ],
-      "duration_seconds": 0.012
+      "duration_seconds": 0.013
     },
     {
       "name": "default_admin_password_rejected",
@@ -125,7 +125,7 @@
       "evidence": {
         "status": 401
       },
-      "duration_seconds": 0.101
+      "duration_seconds": 0.102
     },
     {
       "name": "update_routes_anonymous_disabled",
@@ -180,7 +180,7 @@
           }
         ]
       },
-      "duration_seconds": 0.537
+      "duration_seconds": 0.516
     },
     {
       "name": "initial_random_password_login",
@@ -188,7 +188,7 @@
       "evidence": {
         "status": 200
       },
-      "duration_seconds": 0.096
+      "duration_seconds": 0.098
     },
     {
       "name": "update_routes_authenticated_disabled",
@@ -243,7 +243,7 @@
           }
         ]
       },
-      "duration_seconds": 0.524
+      "duration_seconds": 0.497
     },
     {
       "name": "create_models_channels_groups_apikey",
@@ -255,7 +255,7 @@
         "api_key_id": 1,
         "upstreams": "loopback mock only"
       },
-      "duration_seconds": 0.07
+      "duration_seconds": 0.045
     },
     {
       "name": "relay_chat_to_chat_json",
@@ -269,7 +269,7 @@
         "mock_calls": 1,
         "response_bytes": 335
       },
-      "duration_seconds": 0.009
+      "duration_seconds": 0.007
     },
     {
       "name": "relay_chat_to_chat_sse",
@@ -283,7 +283,7 @@
         "mock_calls": 1,
         "response_bytes": 1017
       },
-      "duration_seconds": 0.007
+      "duration_seconds": 0.005
     },
     {
       "name": "relay_responses_to_chat_json",
@@ -297,7 +297,7 @@
         "mock_calls": 1,
         "response_bytes": 451
       },
-      "duration_seconds": 0.007
+      "duration_seconds": 0.011
     },
     {
       "name": "relay_responses_to_chat_sse",
@@ -311,7 +311,7 @@
         "mock_calls": 1,
         "response_bytes": 2584
       },
-      "duration_seconds": 0.008
+      "duration_seconds": 0.009
     },
     {
       "name": "relay_messages_to_chat_json",
@@ -325,7 +325,7 @@
         "mock_calls": 1,
         "response_bytes": 349
       },
-      "duration_seconds": 0.005
+      "duration_seconds": 0.007
     },
     {
       "name": "relay_messages_to_chat_sse",
@@ -339,7 +339,7 @@
         "mock_calls": 1,
         "response_bytes": 1099
       },
-      "duration_seconds": 0.008
+      "duration_seconds": 0.005
     },
     {
       "name": "relay_chat_to_responses_json",
@@ -353,7 +353,7 @@
         "mock_calls": 1,
         "response_bytes": 336
       },
-      "duration_seconds": 0.009
+      "duration_seconds": 0.005
     },
     {
       "name": "relay_chat_to_responses_sse",
@@ -367,7 +367,7 @@
         "mock_calls": 1,
         "response_bytes": 1252
       },
-      "duration_seconds": 0.008
+      "duration_seconds": 0.009
     },
     {
       "name": "relay_responses_to_responses_json",
@@ -381,7 +381,7 @@
         "mock_calls": 1,
         "response_bytes": 440
       },
-      "duration_seconds": 0.004
+      "duration_seconds": 0.008
     },
     {
       "name": "relay_responses_to_responses_sse",
@@ -395,7 +395,7 @@
         "mock_calls": 1,
         "response_bytes": 2274
       },
-      "duration_seconds": 0.009
+      "duration_seconds": 0.006
     },
     {
       "name": "relay_messages_to_responses_json",
@@ -409,7 +409,7 @@
         "mock_calls": 1,
         "response_bytes": 350
       },
-      "duration_seconds": 0.006
+      "duration_seconds": 0.004
     },
     {
       "name": "relay_messages_to_responses_sse",
@@ -423,7 +423,7 @@
         "mock_calls": 1,
         "response_bytes": 1100
       },
-      "duration_seconds": 0.007
+      "duration_seconds": 0.005
     },
     {
       "name": "relay_chat_to_messages_json",
@@ -437,7 +437,7 @@
         "mock_calls": 1,
         "response_bytes": 325
       },
-      "duration_seconds": 0.007
+      "duration_seconds": 0.006
     },
     {
       "name": "relay_chat_to_messages_sse",
@@ -451,7 +451,7 @@
         "mock_calls": 1,
         "response_bytes": 1482
       },
-      "duration_seconds": 0.005
+      "duration_seconds": 0.004
     },
     {
       "name": "relay_responses_to_messages_json",
@@ -479,7 +479,7 @@
         "mock_calls": 1,
         "response_bytes": 2908
       },
-      "duration_seconds": 0.009
+      "duration_seconds": 0.008
     },
     {
       "name": "relay_messages_to_messages_json",
@@ -493,7 +493,7 @@
         "mock_calls": 1,
         "response_bytes": 348
       },
-      "duration_seconds": 0.005
+      "duration_seconds": 0.004
     },
     {
       "name": "relay_messages_to_messages_sse",
@@ -507,7 +507,7 @@
         "mock_calls": 1,
         "response_bytes": 899
       },
-      "duration_seconds": 0.006
+      "duration_seconds": 0.005
     },
     {
       "name": "request_token_and_channel_statistics",
@@ -521,7 +521,7 @@
           "output_token": 72,
           "input_cost": 0,
           "output_cost": 0,
-          "wait_time": 71,
+          "wait_time": 67,
           "request_success": 18,
           "request_failed": 0
         },
@@ -529,7 +529,7 @@
         "channel_count": 3,
         "api_key_success": 18
       },
-      "duration_seconds": 0.007
+      "duration_seconds": 0.01
     },
     {
       "name": "sigterm_initial_shutdown",
@@ -539,16 +539,16 @@
         "signal": "SIGTERM",
         "binary_unchanged": true
       },
-      "duration_seconds": 0.125
+      "duration_seconds": 0.089
     },
     {
       "name": "restart_healthz",
       "status": "pass",
       "evidence": {
         "status": 200,
-        "version": "v0.13.17.1-magisk.5-bc4303040ed5"
+        "version": "v0.13.17.1-magisk.5-b5a7dc2"
       },
-      "duration_seconds": 0.104
+      "duration_seconds": 0.105
     },
     {
       "name": "initial_password_survives_restart",
@@ -556,7 +556,7 @@
       "evidence": {
         "status": 200
       },
-      "duration_seconds": 0.107
+      "duration_seconds": 0.104
     },
     {
       "name": "database_configuration_and_stats_survive_restart",
@@ -576,12 +576,12 @@
           "output_token": 72,
           "input_cost": 0,
           "output_cost": 0,
-          "wait_time": 71,
+          "wait_time": 67,
           "request_success": 18,
           "request_failed": 0
         }
       },
-      "duration_seconds": 0.016
+      "duration_seconds": 0.014
     },
     {
       "name": "password_change_old_password_rejected",
@@ -590,7 +590,7 @@
         "new_password_accepted": true,
         "old_password_rejected": true
       },
-      "duration_seconds": 0.398
+      "duration_seconds": 0.395
     },
     {
       "name": "sigterm_after_password_change",
@@ -600,14 +600,14 @@
         "signal": "SIGTERM",
         "binary_unchanged": true
       },
-      "duration_seconds": 0.082
+      "duration_seconds": 0.075
     },
     {
       "name": "password_restart_healthz",
       "status": "pass",
       "evidence": {
         "status": 200,
-        "version": "v0.13.17.1-magisk.5-bc4303040ed5"
+        "version": "v0.13.17.1-magisk.5-b5a7dc2"
       },
       "duration_seconds": 0.106
     },
@@ -617,7 +617,7 @@
       "evidence": {
         "status": 401
       },
-      "duration_seconds": 0.19
+      "duration_seconds": 0.102
     },
     {
       "name": "changed_password_survives_restart",
@@ -625,7 +625,7 @@
       "evidence": {
         "status": 200
       },
-      "duration_seconds": 0.188
+      "duration_seconds": 0.1
     },
     {
       "name": "database_stats_survive_password_restart",
@@ -645,12 +645,12 @@
           "output_token": 72,
           "input_cost": 0,
           "output_cost": 0,
-          "wait_time": 71,
+          "wait_time": 67,
           "request_success": 18,
           "request_failed": 0
         }
       },
-      "duration_seconds": 0.029
+      "duration_seconds": 0.013
     },
     {
       "name": "relay_after_password_restart",
@@ -664,7 +664,7 @@
         "mock_calls": 1,
         "response_bytes": 335
       },
-      "duration_seconds": 0.013
+      "duration_seconds": 0.006
     },
     {
       "name": "sigterm_final_shutdown",
@@ -674,7 +674,7 @@
         "signal": "SIGTERM",
         "binary_unchanged": true
       },
-      "duration_seconds": 0.135
+      "duration_seconds": 0.074
     },
     {
       "name": "startup_fails_malformed_config",
@@ -692,7 +692,7 @@
         "exit_code": 1,
         "false_success": false
       },
-      "duration_seconds": 0.069
+      "duration_seconds": 0.019
     },
     {
       "name": "startup_fails_port_conflict",
@@ -701,7 +701,7 @@
         "exit_code": 1,
         "false_success": false
       },
-      "duration_seconds": 0.323
+      "duration_seconds": 0.217
     },
     {
       "name": "startup_fails_bad_password_permissions",
@@ -710,7 +710,7 @@
         "exit_code": 1,
         "false_success": false
       },
-      "duration_seconds": 0.169
+      "duration_seconds": 0.119
     },
     {
       "name": "startup_fails_missing_password_file",
@@ -719,15 +719,15 @@
         "exit_code": 1,
         "false_success": false
       },
-      "duration_seconds": 0.167
+      "duration_seconds": 0.117
     },
     {
       "name": "binary_hash_unchanged",
       "status": "pass",
       "evidence": {
-        "sha256": "e40c2acb7fa73f89fce6772c569122fefcd812339c5981d89a697d4f21207203"
+        "sha256": "d12ee63a2e9744c6738fe7bfff88534e8543762e2ed3c709cee4b0e347420584"
       },
-      "duration_seconds": 0.127
+      "duration_seconds": 0.115
     },
     {
       "name": "safe_cleanup",
@@ -736,7 +736,7 @@
         "runtime_data_removed": true,
         "all_processes_reaped": true
       },
-      "duration_seconds": 0.47
+      "duration_seconds": 0.305
     }
   ],
   "mock_calls": [

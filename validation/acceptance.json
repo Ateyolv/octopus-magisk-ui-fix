@@ -1,31 +1,31 @@
 {
   "version": "v0.13.17.1-magisk.5",
-  "upstream_commit": "Ateyolv pricing/touch branch merged into the source snapshot that contains the local autostart, UI and request-log changes; exact final source SHA is recorded by build-manifest.json.",
+  "upstream_commit": "Ateyolv/octopus-magisk-ui-fix pricing/touch commits 12542f6+56105ed merged with local Magisk/UI branch; build workflow follow-up b5a7dc2.",
   "checks": [
     {
       "name": "go_all_packages",
       "status": "pass",
-      "detail": "go test ./... passed on the final merged source, including tests for request-log toggles, disabled pricing compatibility/backup, and usage metrics without pricing."
+      "detail": "go test ./... passed on the merged source: price calculation disabled, old data compatibility retained, request log toggle and touch-related API behavior tested."
     },
     {
       "name": "android_arm64_build",
       "status": "pass",
-      "detail": "Built final Android/Bionic ARM64 PIE with CGO, API 28 and NDK r28c; ELF interpreter is /system/bin/linker64 and LOAD segments use 16 KiB alignment."
+      "detail": "Built Android/Bionic ARM64 PIE with CGO, API 28 and NDK r28c; /system/bin/linker64 interpreter and 16 KiB LOAD alignment verified."
     },
     {
       "name": "android_elf_static_inspection",
       "status": "pass",
-      "detail": "Final Android AArch64 PIE links libc.so, libdl.so and liblog.so; exact binary SHA256 is recorded in the final build manifest."
+      "detail": "Final binary SHA256 and size recorded in build-manifest.json."
     },
     {
       "name": "frontend_build",
       "status": "pass",
-      "detail": "Final TypeScript check and production build passed; Service Worker CACHE_VERSION includes the final source revision."
+      "detail": "pnpm --dir web run build passed on merged source; TypeScript check and production Vite build succeeded; service worker cache version is commit-derived."
     },
     {
       "name": "frontend_existing_cjs_tests",
       "status": "pass",
-      "detail": "Final touch/group-help suite: 15 tests passed, 0 failed."
+      "detail": "pnpm --dir web run test:touch-help: 15 tests passed, 0 failed."
     },
     {
       "name": "frontend_existing_ts_tests",
@@ -40,12 +40,12 @@
     {
       "name": "magisk_busybox_ash_suite",
       "status": "pass",
-      "detail": "BusyBox 1.36.1 ash installer/lifecycle suite passed with fixed absolute boot shell/nohup paths and supervisor tests."
+      "detail": "BusyBox 1.36.1 standalone ash installer/lifecycle suite passed, including absolute boot shell/nohup paths."
     },
     {
       "name": "linux_arm64_full_e2e",
       "status": "pass",
-      "detail": "Fresh merged Linux ARM64 E2E: 48 checks passed, 0 failed, 0 blocked; new requests accrue zero cost, /v1/models remains available, removed pricing APIs stay absent, and restart/password/statistics paths pass."
+      "detail": "E2E report /tmp/octopus-e2e-final-b5a7dc2/report.json: 48 checks passed, 0 failed, 0 blocked; removed pricing APIs remain absent, /v1/models works, token/request stats and restart persist."
     },
     {
       "name": "kernelsu_runtime_staging_manifest",
@@ -60,16 +60,16 @@
     {
       "name": "github_pricing_and_touch_hints_merge",
       "status": "pass",
-      "detail": "Merged the intended Ateyolv/octopus-magisk-ui-fix commits 12542f6 and 56105ed with the current source. Removed price/monetary runtime UI and API; preserved historical DB/backup cost fields. Touch/keyboard help, long-press tooltips and four-protocol grant explanations remain."
+      "detail": "Merged commits 12542f6 and 56105ed from Ateyolv/octopus-magisk-ui-fix: disabled monetary runtime/UI features and removed model-price CRUD/sync; retained legacy DB/backup cost fields and MaxCost; added shared touch help, tooltip long-press, keyboard/touch activity heatmap and four-protocol explanations."
     },
     {
       "name": "legacy_pricing_data_compatibility",
       "status": "pass",
-      "detail": "Dedicated Go tests verify legacy LLMInfo, APIKey.MaxCost and historical Stats cost columns survive DB/backup round trips; new usage keeps token/cache stats with zero monetary calculation."
+      "detail": "Go DB/backup round-trip tests preserve legacy LLMInfo price rows, APIKey.MaxCost and historical Stats cost values; new runtime usage computes zero money and keeps token/cache metrics."
     }
   ],
   "native_validation": {
     "status": "not_run",
-    "reason": "The final v0.13.17.1-magisk.5 package was not installed on a physical Android device in this run. Host tests, BusyBox ash, ELF inspection and loopback E2E do not prove native boot, SELinux, DNS/TLS or ROM-specific behavior."
+    "reason": "No native Android install/reboot was performed in this host run; actual Magisk service startup, SELinux, DNS/TLS and ROM-specific behavior remain to be verified on-device."
   }
 }
