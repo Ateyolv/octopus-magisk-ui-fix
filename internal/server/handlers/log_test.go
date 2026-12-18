@@ -35,6 +35,19 @@ func TestRoutesRegisterWithoutConflicts(t *testing.T) {
 		}
 	}
 
+	for _, route := range []string{
+		"GET /api/v1/model/list", "POST /api/v1/model/create", "POST /api/v1/model/update",
+		"POST /api/v1/model/delete", "POST /api/v1/model/update-price", "POST /api/v1/model/rebuild-price",
+		"GET /api/v1/model/last-update-time",
+	} {
+		if registered[route] {
+			t.Errorf("removed pricing route remains registered: %s", route)
+		}
+	}
+	if !registered["GET /v1/models"] {
+		t.Fatal("client model catalogue was removed with pricing management")
+	}
+
 	// Exercise parameter binding and handler dispatch for both old and new URLs.
 	public := gin.New()
 	for _, route := range engine.Routes() {

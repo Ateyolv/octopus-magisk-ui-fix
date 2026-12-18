@@ -9,7 +9,7 @@ import { cacheRate, useGroupStatsByPeriod, type StatsMetricsFormatted } from '@/
 // 输入与命中词元只取其 raw: 缓存率要按累计 Tokens 重算, 直接平均各条目的百分比会算错。
 type RankMetrics = Pick<
     StatsMetricsFormatted,
-    'total_cost' | 'total_token' | 'request_count' | 'request_success' | 'request_failed' | 'input_token' | 'cached_token'
+    'total_token' | 'request_count' | 'request_success' | 'request_failed' | 'input_token' | 'cached_token'
 >;
 
 // 榜单中的一个条目, 渠道和模型共用。
@@ -21,11 +21,11 @@ interface RankItem {
     formatted: RankMetrics;
 }
 
-// RANK_COLUMNS 是榜单三列的展示与排序顺序: 次数, 词元, 金额。
+// RANK_COLUMNS 是榜单两列的展示与排序顺序: 次数, 词元。
 // 它同时是表头的排序入口 —— 表头顺序与数据列的渲染顺序必须一致。
-const RANK_COLUMNS = ['count', 'tokens', 'cost'] as const;
+const RANK_COLUMNS = ['count', 'tokens'] as const;
 
-// RankCard 渲染单个排行榜。三个指标(次数 / 词元 / 金额)一行全展示, 点表头按该列排序, 再点同一列翻转方向。
+// RankCard 渲染单个排行榜。请求数与词元各占一列, 点表头按该列排序, 再点同一列翻转方向。
 function RankCard({
     title,
     hint,
@@ -43,7 +43,7 @@ function RankCard({
 }) {
     const t = useTranslations('home.rank');
     const tMetric = useTranslations('home.metric');
-    const sortField = sort.key === 'cost' ? 'total_cost' : sort.key === 'count' ? 'request_count' : 'total_token';
+    const sortField = sort.key === 'count' ? 'request_count' : 'total_token';
     const ranked = useMemo(() => [...items].sort((a, b) => {
         const diff = b.formatted[sortField].raw - a.formatted[sortField].raw;
         return sort.desc ? diff : -diff;
@@ -54,8 +54,8 @@ function RankCard({
         onSortChange(sort.key === key ? { key, desc: !sort.desc } : { key, desc: true });
     };
 
-    // 三列指标与表头共用同一套栅格, 数据行的列才能与标签对齐。
-    const grid = 'grid grid-cols-[auto_minmax(0,1fr)_auto_auto_auto] items-center gap-3';
+    // 两列指标与表头共用同一套栅格, 数据行的列才能与标签对齐。
+    const grid = 'grid grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-3';
 
     return (
         <div className="rounded-3xl bg-card text-card-foreground border-border border pt-2 px-4">
@@ -105,7 +105,7 @@ function RankCard({
                                         </div>
                                     </div>
 
-                                    {/* 次数列: 成功/失败并排, 字号与词元, 金额两列一致, 三列视觉重量才对等。 */}
+                                    {/* 次数列: 成功/失败并排, 词元列与之对齐。 */}
                                     <div className="flex items-center justify-end gap-1 text-base font-semibold tabular-nums">
                                         <span className="text-accent">
                                             {item.formatted.request_success.formatted.value}
@@ -127,14 +127,6 @@ function RankCard({
                                         {item.formatted.total_token.formatted.value}
                                         <span className="text-xs text-muted-foreground">
                                             {item.formatted.total_token.formatted.unit}
-                                        </span>
-                                    </div>
-
-                                    {/* 金额列, 排在最后: 次数 / 词元是请求侧的主指标, 金额只在需要对比成本时看。 */}
-                                    <div className="text-right font-semibold text-base tabular-nums">
-                                        {item.formatted.total_cost.formatted.value}
-                                        <span className="text-xs text-muted-foreground">
-                                            {item.formatted.total_cost.formatted.unit}
                                         </span>
                                     </div>
                                 </div>

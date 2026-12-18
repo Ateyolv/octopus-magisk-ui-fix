@@ -12,14 +12,13 @@ import (
 type SettingKey string
 
 const (
-	SettingKeyProxyURL                SettingKey = "proxy_url"
-	SettingKeyStatsSaveInterval       SettingKey = "stats_save_interval"        // 将统计信息写入数据库的周期(分钟)
-	SettingKeyModelInfoUpdateInterval SettingKey = "model_info_update_interval" // 模型信息更新间隔(小时)
-	SettingKeyCORSAllowOrigins        SettingKey = "cors_allow_origins"         // 跨域白名单(逗号分隔, 如 "example.com,example2.com"). 为空不允许跨域, "*"允许所有
-	SettingKeyModelFilter             SettingKey = "model_filter"               // 渠道获取模型时的全局过滤表达式; 留空表示不过滤
-	SettingKeyIQProbePrompt           SettingKey = "iq_probe_prompt"            // 智商探针的题面; 不写死, 界面上可改
-	SettingKeyIQProbeAnswer           SettingKey = "iq_probe_answer"            // 智商探针的标准答案; 回答里出现它就算通过
-	SettingKeyRequestLogEnabled       SettingKey = "request_log_enabled"        // 是否在内存中保留新的请求诊断日志
+	SettingKeyProxyURL          SettingKey = "proxy_url"
+	SettingKeyStatsSaveInterval SettingKey = "stats_save_interval" // 将统计信息写入数据库的周期(分钟)
+	SettingKeyCORSAllowOrigins  SettingKey = "cors_allow_origins"  // 跨域白名单(逗号分隔, 如 "example.com,example2.com"). 为空不允许跨域, "*"允许所有
+	SettingKeyModelFilter       SettingKey = "model_filter"        // 渠道获取模型时的全局过滤表达式; 留空表示不过滤
+	SettingKeyIQProbePrompt     SettingKey = "iq_probe_prompt"     // 智商探针的题面; 不写死, 界面上可改
+	SettingKeyIQProbeAnswer     SettingKey = "iq_probe_answer"     // 智商探针的标准答案; 回答里出现它就算通过
+	SettingKeyRequestLogEnabled SettingKey = "request_log_enabled" // 是否在内存中保留新的请求诊断日志
 )
 
 // 智商探针的出厂题面与标准答案: 只用来给新库填初值, 也是库里没值时的兜底。
@@ -46,10 +45,9 @@ type Setting struct {
 func DefaultSettings() []Setting {
 	return []Setting{
 		{Key: SettingKeyProxyURL, Value: ""},
-		{Key: SettingKeyStatsSaveInterval, Value: "10"},       // 默认10分钟保存一次统计信息
-		{Key: SettingKeyCORSAllowOrigins, Value: ""},          // CORS 默认不允许跨域，设置为 "*" 才允许所有来源
-		{Key: SettingKeyModelInfoUpdateInterval, Value: "24"}, // 默认24小时更新一次模型信息
-		{Key: SettingKeyModelFilter, Value: ""},               // 默认不过滤模型
+		{Key: SettingKeyStatsSaveInterval, Value: "10"}, // 默认10分钟保存一次统计信息
+		{Key: SettingKeyCORSAllowOrigins, Value: ""},    // CORS 默认不允许跨域，设置为 "*" 才允许所有来源
+		{Key: SettingKeyModelFilter, Value: ""},         // 默认不过滤模型
 		{Key: SettingKeyIQProbePrompt, Value: DefaultIQProbePrompt},
 		{Key: SettingKeyIQProbeAnswer, Value: DefaultIQProbeAnswer},
 		{Key: SettingKeyRequestLogEnabled, Value: "true"}, // 默认开启以保持升级前的请求日志行为
@@ -61,12 +59,6 @@ func (s *Setting) Validate() error {
 	case SettingKeyRequestLogEnabled:
 		if _, err := strconv.ParseBool(s.Value); err != nil {
 			return fmt.Errorf("request log enabled must be a boolean")
-		}
-		return nil
-	case SettingKeyModelInfoUpdateInterval:
-		_, err := strconv.Atoi(s.Value)
-		if err != nil {
-			return fmt.Errorf("model info update interval must be an integer")
 		}
 		return nil
 	case SettingKeyModelFilter:

@@ -10,8 +10,7 @@ export function AppShell({ children, actions }: { children: ReactNode; actions?:
     const currentPage = useAppStore((state) => state.currentPage);
     const setCurrentPage = useAppStore((state) => state.setCurrentPage);
     const t = useTranslations('navbar');
-    // 价格页没有自己的导航按钮, 高亮就归到设置项。
-    const activeIndex = NAV_ITEMS.findIndex((route) => route.id === (currentPage === 'model' ? 'setting' : currentPage));
+    const activeIndex = NAV_ITEMS.findIndex((route) => route.id === currentPage);
 
     return (
         <div className="mx-auto flex h-dvh max-w-6xl animate-in flex-col overflow-hidden px-3 fade-in duration-300 lg:grid lg:grid-cols-[auto_1fr] lg:grid-rows-[auto_minmax(0,1fr)] lg:gap-x-6 lg:px-6">
@@ -33,7 +32,7 @@ export function AppShell({ children, actions }: { children: ReactNode; actions?:
                         } as CSSProperties}
                     />
                     {NAV_ITEMS.map((route) => {
-                        const isActive = currentPage === route.id || (currentPage === 'model' && route.id === 'setting');
+                        const isActive = currentPage === route.id;
 
                         return (
                             <button

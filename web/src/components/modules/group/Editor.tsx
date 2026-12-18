@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState, type FormEvent } from 'react';
-import { Check, ChevronDownIcon, HelpCircle, Plus, Search, Sparkles, Trash2 } from 'lucide-react';
+import { Check, ChevronDownIcon, Plus, Search, Sparkles, Trash2 } from 'lucide-react';
 import { useTranslations } from 'use-intl';
 import * as AccordionPrimitive from '@radix-ui/react-accordion';
 import { Protocol, useChannelGrantList } from '@/api/channel';
@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Accordion, AccordionContent, AccordionItem } from '@/components/ui/accordion';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { HelpPopover } from '@/components/common/HelpPopover';
 import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
 import { getModelIcon } from '@/lib/model-icons';
@@ -46,24 +46,9 @@ const PROTOCOL_TAGS = [
     { bit: Protocol.OpenAIImage, label: 'Image' },
 ];
 
-// FieldHelp 用按钮触发 Popover：Tooltip 的 hover 触发在触屏设备上无法通过 tap 稳定打开。
+// FieldHelp 保持分组字段命名清晰，并复用跨界面的触屏帮助弹层。
 function FieldHelp({ text, label }: { text: string; label: string }) {
-    return (
-        <Popover>
-            <PopoverTrigger asChild>
-                <button
-                    type="button"
-                    aria-label={label}
-                    className="inline-flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                    <HelpCircle className="size-4" aria-hidden="true" />
-                </button>
-            </PopoverTrigger>
-            <PopoverContent side="top" sideOffset={8} className="w-72 rounded-xl p-3 text-sm leading-relaxed">
-                {text}
-            </PopoverContent>
-        </Popover>
-    );
+    return <HelpPopover text={text} label={label} />;
 }
 
 function FieldHeading({ htmlFor, title, help }: { htmlFor: string; title: string; help: string }) {

@@ -51,21 +51,22 @@ function topLevelFunction(name) {
     return source.statements.find((statement) => ts.isFunctionDeclaration(statement) && statement.name?.text === name);
 }
 
-test('FieldHelp uses a touch-operable button and displays its hint in a Popover', () => {
+test('FieldHelp delegates to the shared touch-operable Popover button', () => {
     const component = topLevelFunction('FieldHelp');
-    assert.ok(component, 'FieldHelp component should be defined');
+    assert.ok(component, 'FieldHelp adapter should be defined');
+    const shared = jsxElements(component, 'HelpPopover')[0];
+    assert.ok(shared, 'group fields should use the shared HelpPopover');
+    const props = jsxAttributes(shared);
+    assert.equal(props.get('text')?.initializer?.expression?.getText(source), 'text');
+    assert.equal(props.get('label')?.initializer?.expression?.getText(source), 'label');
 
-    const trigger = jsxElements(component, 'PopoverTrigger').find((node) => jsxAttributes(node).has('asChild'));
-    assert.ok(trigger, 'PopoverTrigger should pass the native button through with asChild');
-    const button = jsxElements(trigger, 'button')[0];
-    assert.ok(button, 'Popover trigger should be a native button');
-    const attributes = jsxAttributes(button);
-    assert.equal(attributeString(attributes, 'type'), 'button');
-    assert.equal((attributes.get('aria-label')?.initializer?.expression)?.getText(source), 'label');
-    assert.match(attributeString(attributes, 'className') || '', /size-8/, 'touch target should be 32×32');
-    assert.equal(attributeString(jsxAttributes(jsxElements(button, 'HelpCircle')[0]), 'aria-hidden'), 'true');
-    assert.ok(jsxElements(component, 'PopoverContent').length, 'hint text should render in PopoverContent');
-    assert.match(component.getText(source), /\{text\}/);
+    const helpPath = path.join(__dirname, '../src/components/common/HelpPopover.tsx');
+    const helpText = fs.readFileSync(helpPath, 'utf8');
+    assert.match(helpText, /<PopoverTrigger\s+asChild>/, 'help should use a tap-operable Popover trigger');
+    assert.match(helpText, /<button[\s\S]*?type="button"[\s\S]*?aria-label=\{label\}/, 'help trigger should be an accessible native button');
+    assert.match(helpText, /size-8/, 'touch target should be at least 32×32');
+    assert.match(helpText, /<HelpCircle[^>]*aria-hidden="true"/, 'decorative icon should not duplicate the button name');
+    assert.match(helpText, /<PopoverContent/, 'hint text should render in PopoverContent');
 });
 
 test('group editor dialog does not dismiss on outside clicks while help popover is open', () => {
@@ -76,7 +77,34 @@ test('group editor dialog does not dismiss on outside clicks while help popover 
     assert.match(dialog, /target\?\.closest\('\[data-slot="popover-content"\]'\)/, 'outside-click handler should ignore the popover portal');
 });
 
-test('help controls are outside field labels and every group hint remains accessible', () => {
+test('Settings model filter and CORS hints use accessible touch help controls', () => {
+    const settingsPath = path.join(__dirname, '../src/components/modules/setting/System.tsx');
+    const settingsText = fs.readFileSync(settingsPath, 'utf8');
+    const settings = ts.createSourceFile(settingsPath, settingsText, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+    const allHelp = jsxElements(settings, 'HelpPopover');
+    assert.equal(allHelp.length, 2, 'both Settings help icons should use the shared component');
+    const helpMarkup = allHelp.map((node) => node.getText(settings));
+    assert.ok(helpMarkup.some((value) => value.includes("t('modelFilter.hint')")), 'global model filter hint should remain present');
+    assert.ok(helpMarkup.some((value) => value.includes("t('corsAllowOrigins.hint')") && value.includes("t('corsAllowOrigins.example')")), 'CORS help must retain hint and example');
+    assert.match(settingsText, /useSettingList, useSetSetting, SettingKey/, 'settings API imports must remain present');
+
+    for (const [filename, expectedLabel] of [
+        ['zh_hans.json', '查看帮助'],
+        ['en.json', 'View help'],
+        ['zh_hant.json', '查看幫助'],
+    ]) {
+        const locale = JSON.parse(fs.readFileSync(path.join(__dirname, `../src/locales/${filename}`), 'utf8'));
+        assert.equal(locale.setting.helpLabel, expectedLabel);
+    }
+});
+
+test('no standalone hover-only informational HelpCircle remains', () => {
+    const settingsPath = path.join(__dirname, '../src/components/modules/setting/System.tsx');
+    const settingsText = fs.readFileSync(settingsPath, 'utf8');
+    assert.doesNotMatch(settingsText, /TooltipTrigger|HelpCircle/, 'Settings must not retain hover-only help icons');
+});
+
+test('all group hints remain accessible through the shared helper', () => {
     const heading = topLevelFunction('FieldHeading');
     assert.ok(heading, 'FieldHeading should be defined');
     const row = jsxElements(heading, 'div').find((candidate) => {

@@ -184,9 +184,12 @@ function MemberItem({
                             />
                         )}
                     </div>
-                    <span className="truncate text-[10px] leading-tight text-muted-foreground" title={channelLabel}>
-                        {channelLabel}
-                    </span>
+                    <Tooltip>
+                        <TooltipTrigger asChild>
+                            <span className="min-w-0 truncate text-[10px] leading-tight text-muted-foreground">{channelLabel}</span>
+                        </TooltipTrigger>
+                        <TooltipContent side="top" sideOffset={8}>{channelLabel}</TooltipContent>
+                    </Tooltip>
                 </div>
 
                 {!group && (

@@ -400,16 +400,21 @@ class Runner:
 
     def unauthenticated(self):
         evidence = []
-        for path in ("/api/v1/user/status", "/api/v1/channel/stats", "/api/v1/channel/grants", "/api/v1/group/list", "/api/v1/apikey/list", "/api/v1/model/list", "/api/v1/stats/total", "/v1/models"):
+        for path in ("/api/v1/user/status", "/api/v1/channel/stats", "/api/v1/channel/grants", "/api/v1/group/list", "/api/v1/apikey/list", "/api/v1/stats/total", "/v1/models"):
             status, _, _ = self.client.request("GET", path)
             require(status in (401, 403), f"unauthenticated {path} expected 401/403, got {status}")
             evidence.append({"path": path, "status": status})
         return evidence
 
     def provision(self):
+        # Pricing management was removed, but the client-facing model catalogue stays.
+        for auth in (False, True):
+            for method, path in (("GET", "/api/v1/model/list"), ("POST", "/api/v1/model/create"),
+                                 ("POST", "/api/v1/model/update-price"), ("POST", "/api/v1/model/rebuild-price")):
+                status, _, _ = self.client.request(method, path, {} if method == "POST" else None, auth=auth)
+                require(status in (403, 404, 405), f"removed pricing API is still exposed: {path} HTTP {status}")
         for fmt, (_, bit) in FORMATS.items():
             upstream_model = "upstream-" + fmt
-            self.client.api("POST", "/api/v1/model/create", {"name": upstream_model, "input": 0.1, "output": 0.2, "cache_read": 0, "cache_write": 0})
             channel = self.client.api("POST", "/api/v1/channel/create", {"name": "local-" + fmt, "dialect": "generic", "enabled": True,
                 "base_url": f"http://127.0.0.1:{self.mock.server_port}", "proxy": False,
                 "keys": [{"name": "local", "key": self.upstream_key, "enabled": True}], "models": [upstream_model],
@@ -422,9 +427,10 @@ class Runner:
             require(len(group["items"]) == 1, "group member not persisted")
             self.groups[fmt] = {"group": group, "channel_id": channel["id"], "grant_id": grant["id"]}
         key = self.client.api("POST", "/api/v1/apikey/create", {"name": "e2e-local", "api_key": self.api_key,
-                "enabled": True, "supported_models": ["e2e-" + fmt for fmt in FORMATS]})
+                "enabled": True, "max_cost": 0.0000001, "supported_models": ["e2e-" + fmt for fmt in FORMATS]})
         self.redactor.add(key.get("api_key"))
         require(key.get("api_key") == self.api_key and key.get("id", 0) > 0, "API key creation mismatch")
+        require(key.get("max_cost", 0) == 0, "new API key still has a monetary quota")
         self.key_id = key["id"]
         self.config_hash = sha256(self.config)
         return {"channels": 3, "models": 3, "groups": 3, "api_key_id": self.key_id, "upstreams": "loopback mock only"}
@@ -522,6 +528,7 @@ class Runner:
         require(isinstance(groups, list) and len(groups) == 3 and all(g.get("request_success", 0) >= 6 for g in groups),
                 "per-group success statistics missing")
         require(len(channels) == 3 and all(c.get("request_success", 0) >= 6 for c in channels), "per-channel statistics missing")
+        require(total.get("input_cost", 0) == 0 and total.get("output_cost", 0) == 0, "new requests still accumulate monetary costs")
         self.before_stats = total
         return {"total": total, "group_count": len(groups), "channel_count": len(channels), "api_key_success": key_stats["request_success"]}
 
@@ -544,7 +551,7 @@ class Runner:
             channel = self.client.api("GET", f"/api/v1/channel/detail/{info['channel_id']}")
             require(channel["models"] == ["upstream-" + fmt] and channel["keys"][0]["key"] == self.upstream_key,
                     "channel model or credential lost after restart")
-        models = self.client.api("GET", "/api/v1/model/list")
+        models = self.client.api("GET")
         require({"upstream-" + x for x in FORMATS} <= {m["name"] for m in models}, "model prices lost after restart")
         keys = self.client.api("GET", "/api/v1/apikey/list")
         require(any(k["id"] == self.key_id and k["api_key"] == self.api_key for k in keys), "API key lost after restart")
@@ -552,7 +559,7 @@ class Runner:
         require(self.before_stats is not None, "no pre-restart statistics baseline")
         for name in ("request_success", "request_failed", "input_token", "output_token"):
             require(current.get(name, 0) == self.before_stats.get(name, 0), f"statistics {name} changed after restart")
-        return {"groups": len(groups), "channels": 3, "api_key_persisted": True, "model_prices_persisted": True,
+        return {"groups": len(groups), "channels": 3, "api_key_persisted": True, "client_model_catalogue_persisted": True, "runtime_pricing_disabled": True,
                 "config_unchanged": True, "statistics": current}
 
     def change_password(self):

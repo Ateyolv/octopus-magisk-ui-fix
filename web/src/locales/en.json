@@ -25,11 +25,8 @@
         "requestCount": "Requests",
         "timeConsumed": "Time Consumed",
         "totalToken": "Tokens Used",
-        "totalCost": "Total Cost",
         "inputTokens": "Input Tokens",
-        "inputCost": "Input Cost",
         "outputTokens": "Output Tokens",
-        "outputCost": "Output Cost",
         "successRequests": "Successful",
         "failedRequests": "Failed",
         "expireAt": "Expires",
@@ -42,7 +39,6 @@
         "home": "Home",
         "channel": "Channel",
         "group": "Group",
-        "model": "Price",
         "log": "Log",
         "setting": "Setting",
         "probe": "Model Monitor"
@@ -69,11 +65,6 @@
                     "all": "All groups",
                     "withMembers": "With members",
                     "empty": "Empty groups"
-                },
-                "model": {
-                    "all": "All models",
-                    "priced": "Pricing configured",
-                    "free": "Pricing not configured"
                 }
             }
         }
@@ -87,36 +78,28 @@
     },
     "home": {
         "metric": {
-            "cost": "Cost",
             "count": "Count",
             "tokens": "Tokens"
         },
         "activity": {
+            "title": "Request activity",
             "requestCount": "Requests",
             "waitTime": "Time Consumed",
             "totalToken": "Tokens Used",
-            "totalCost": "Total Cost",
             "noData": "No Data"
         },
         "total": {
             "requestStats": "Request Stats",
-            "totalStats": "Total Stats",
-            "inputStats": "Input Stats",
-            "cacheRate": "Cache Hit Rate",
-            "outputStats": "Output Stats",
             "requestCount": "Requests",
             "timeConsumed": "Time Consumed",
             "totalToken": "Tokens Used",
-            "totalCost": "Total Cost",
             "inputTokens": "Input Tokens",
-            "inputCost": "Input Cost",
             "outputTokens": "Output Tokens",
-            "outputCost": "Output Cost"
+            "totalStats": "Token statistics"
         },
         "chart": {
             "title": "Trend",
             "totalRequests": "Total Requests",
-            "totalCost": "Total Cost",
             "totalTokens": "Total Tokens",
             "timePeriod": "Time Period",
             "period": {
@@ -131,13 +114,14 @@
             "group": "Group",
             "sinceEnabled": "Counts requests after this feature was enabled",
             "noData": "No ranking data",
-            "cacheRate": "Cache Hit Rate",
-            "successRate": "Success Rate"
+            "successRate": "Success Rate",
+            "cacheRate": "Cache rate"
         }
     },
     "setting": {
         "appearance": "Appearance",
         "system": "System",
+        "helpLabel": "View help",
         "theme": {
             "label": "Theme",
             "light": "Light",
@@ -196,8 +180,6 @@
                 "name": "Name",
                 "value": "Key Value",
                 "valuePlaceholder": "Leave empty to generate",
-                "maxCost": "Max Cost",
-                "maxCostPlaceholder": "Enter amount",
                 "unlimited": "Unlimited",
                 "expireAt": "Expire Date",
                 "selectDate": "Select date",
@@ -215,8 +197,6 @@
                 "noData": "No statistics available",
                 "inputToken": "Input Token",
                 "outputToken": "Output Token",
-                "inputCost": "Input Cost",
-                "outputCost": "Output Cost",
                 "requestSuccess": "Request Success",
                 "requestFailed": "Request Failed"
             },
@@ -227,33 +207,6 @@
                 "updateError": "Failed to update API key",
                 "deleteSuccess": "API key deleted",
                 "deleteError": "Failed to delete API key"
-            }
-        },
-        "llmPrice": {
-            "title": "Model Pricing",
-            "manage": "Manage prices",
-            "updateInterval": {
-                "label": "Auto Update Interval (hours)",
-                "placeholder": "Enter interval in hours"
-            },
-            "manualUpdate": {
-                "label": "Manual Price Update",
-                "button": "Update Now",
-                "updating": "Updating..."
-            },
-            "lastUpdate": "Last Update",
-            "neverUpdated": "Never updated",
-            "updateSuccess": "Price updated successfully",
-            "updateFailed": "Failed to update price",
-            "rebuild": {
-                "label": "Rebuild price data",
-                "description": "Rematch and clean up model prices\nManually configured prices will be reset",
-                "button": "Rebuild",
-                "cancel": "Cancel",
-                "confirm": "Confirm rebuild",
-                "rebuilding": "Rebuilding...",
-                "success": "Price data rebuilt for {count} models",
-                "failed": "Failed to rebuild price data"
             }
         },
         "account": {
@@ -407,40 +360,6 @@
             "clear": "Clear"
         }
     },
-    "model": {
-        "create": {
-            "name": "Model Name",
-            "input": "Input Price",
-            "output": "Output Price",
-            "cacheRead": "Cache Read",
-            "cacheWrite": "Cache Write",
-            "cancel": "Cancel",
-            "submit": "Create",
-            "submitting": "Creating..."
-        },
-        "toast": {
-            "updated": "Model price updated",
-            "updateFailed": "Update failed",
-            "deleted": "Model deleted",
-            "deleteFailed": "Delete failed"
-        },
-        "card": {
-            "inputCache": "Input/Cache",
-            "outputCache": "Output/Cache",
-            "edit": "Edit",
-            "delete": "Delete"
-        },
-        "overlay": {
-            "cancel": "Cancel",
-            "deleting": "Deleting...",
-            "confirmDelete": "Confirm Delete",
-            "input": "Input",
-            "output": "Output",
-            "cacheRead": "Cache Read",
-            "cacheWrite": "Cache Write",
-            "save": "Save"
-        }
-    },
     "log": {
         "list": {
             "empty": "No logs yet",
@@ -486,7 +405,6 @@
             "cancelFailed": "Failed to cancel current request",
             "waitingChannelSelection": "Waiting for channel selection",
             "firstToken": "Time from request arrival to first output, including retries",
-            "cacheRate": "Cache Hit Rate",
             "waitingResponse": "Waiting for upstream response",
             "responseStreaming": "Upstream responded; streaming is in progress"
         }
@@ -494,7 +412,6 @@
     "channel": {
         "card": {
             "requestCount": "Requests",
-            "totalCost": "Total Cost",
             "model": "Model",
             "successRequests": "Successful Requests",
             "failedRequests": "Failed Requests",
@@ -506,11 +423,9 @@
         "stats": {
             "totalRequests": "Total Requests",
             "totalToken": "Total Tokens",
-            "totalCost": "Total Cost",
             "avgWaitTime": "Wait Time",
             "models": "Model",
             "noModels": "No models selected",
-            "sortByCost": "Cost",
             "sortByCount": "Count",
             "sortByTokens": "Tokens",
             "edit": "Edit",
@@ -590,6 +505,8 @@
             "modelRemove": "Remove model",
             "grantRemove": "Remove this key’s grant",
             "grantAllKeys": "All keys",
+            "protocolHelpLabel": "API protocol help",
+            "protocolHelp": "The four boxes are Chat Completions (standard chat), Responses (OpenAI's newer response API), Anthropic Messages, and Image (image generation/editing). A check grants this model and credential that upstream protocol. Select only protocols supported by that provider key. Image requests are forwarded as-is and are not converted to chat.",
             "modelNoneForKey": "No models granted to this key",
             "grantClearCurrentKey": "Clear this key’s grants"
         }

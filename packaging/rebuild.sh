@@ -6,7 +6,11 @@ cd "$ROOT"
 GO=${GO:-go}
 export GOTOOLCHAIN=${GOTOOLCHAIN:-go1.26.10}
 export ANDROID_API=28
-export VITE_APP_VERSION=v0.13.17.1-magisk.4
+BASE_APP_VERSION=${VITE_APP_VERSION:-v0.13.17.1-magisk.5}
+BUILD_COMMIT=$(git rev-parse --short=12 HEAD 2>/dev/null || true)
+if [ -z "$BUILD_COMMIT" ]; then BUILD_COMMIT=working-tree; fi
+export VITE_APP_VERSION="$BASE_APP_VERSION-$BUILD_COMMIT"
+export OCTOPUS_BUILD_COMMIT="$BUILD_COMMIT"
 export VITE_GITHUB_REPO=https://github.com/xiaocqaq/octopus
 pnpm --dir web install --frozen-lockfile
 pnpm --dir web run build
@@ -26,7 +30,7 @@ if [ ! -c /dev/null ]; then
     export OCTOPUS_REAL_CC="$CC"
     export CC="$ROOT/packaging/cc-discard.py"
 fi
-GOOS=android GOARCH=arm64 CGO_ENABLED=1 GOMAXPROCS=2 "$GO" build -p 2     -trimpath -tags=jsoniter -buildmode=pie     -ldflags="-s -w -X github.com/bestruirui/octopus/internal/conf.Version=$VITE_APP_VERSION -X github.com/bestruirui/octopus/internal/conf.Commit=8b2b901-github-image-merge -X github.com/bestruirui/octopus/internal/conf.Repo=$VITE_GITHUB_REPO"     -o packaging/magisk/bin/octopus .
+GOOS=android GOARCH=arm64 CGO_ENABLED=1 GOMAXPROCS=2 "$GO" build -p 2     -trimpath -tags=jsoniter -buildmode=pie     -ldflags="-s -w -X github.com/bestruirui/octopus/internal/conf.Version=$VITE_APP_VERSION -X github.com/bestruirui/octopus/internal/conf.Commit=$BUILD_COMMIT -X github.com/bestruirui/octopus/internal/conf.Repo=$VITE_GITHUB_REPO"     -o packaging/magisk/bin/octopus .
 sha256sum packaging/magisk/bin/octopus
 printf '%s
 ' 'Android binary built. Run the acceptance tests before packaging a distributable module.'

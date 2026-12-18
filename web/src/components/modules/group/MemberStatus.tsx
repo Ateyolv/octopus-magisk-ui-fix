@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUp, CircleCheck, HeartCrack, HeartPulse, Pin } from 'lucide-react';
 import { useTranslations } from 'use-intl';
 import { Badge } from '@/components/ui/badge';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
 import { SCORE_STEP_TTL_MS, activeScore, probeDeadline, probeScoreVote, scoreDeadline, type Group, type GroupProbeResult } from '@/api/group';
 
@@ -71,6 +72,8 @@ export function useRuntimeClock(source?: Group | Group[]) {
 // freshProbe 取该成员仍在有效期内的体检结论：过期的结论一律当没有，要看就重新测活。
 // 有效期以结论自带的 expires_at 为准（定时测活按任务轮转周期给出），缺失时回落到兜底值。
 // 后端读出来时已经滤过一遍（刷新、换设备都一致），这里再滤一次是为了页面开着不动时到点自己消失。
+// freshProbe 是与同文件标记组件共享的纯时效选择器，不是 UI export。
+// eslint-disable-next-line react-refresh/only-export-components
 export function freshProbe(group: Group, itemId: number | undefined, now: number): GroupProbeResult | undefined {
     if (itemId === undefined) return undefined;
     const probe = group.runtime.probes?.[itemId];
@@ -156,18 +159,23 @@ function ProbeMark({ probe }: { probe: GroupProbeResult }) {
     const title = `${conclusion} · ${t('probeValidFor', { minutes: validMinutes })}`;
 
     return (
-        <Badge
-            variant="outline"
-            className={cn(
-                'shrink-0 px-1 py-0',
-                probe.ok
-                    ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-                    : 'border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400'
-            )}
-            title={title}
-        >
-            {probe.ok ? <HeartPulse className="size-3" /> : <HeartCrack className="size-3" />}
-        </Badge>
+        <Tooltip>
+            <TooltipTrigger asChild>
+                <Badge
+                    variant="outline"
+                    aria-label={title}
+                    className={cn(
+                        'shrink-0 px-1 py-0',
+                        probe.ok
+                            ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+                            : 'border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400'
+                    )}
+                >
+                    {probe.ok ? <HeartPulse className="size-3" /> : <HeartCrack className="size-3" />}
+                </Badge>
+            </TooltipTrigger>
+            <TooltipContent>{title}</TooltipContent>
+        </Tooltip>
     );
 }
 
@@ -178,25 +186,32 @@ function RankMark({ score }: { score: number }) {
     if (score === 0) return null;
 
     const up = score > 0;
+    const title = t(up ? 'rankUp' : 'rankDown', {
+        steps: Math.abs(score),
+        // 一档的寿命要与后端 routeScoreStepTTL 一致(见 SCORE_STEP_TTL_MS)：
+        // 提示里说清"它自己会走回去"，用户才不会以为这个负分是永久判决。
+        minutes: SCORE_STEP_TTL_MS / 60_000,
+    });
+
     return (
-        <Badge
-            variant="outline"
-            className={cn(
-                'shrink-0 gap-0.5 px-1 py-0 text-[10px] font-medium tabular-nums',
-                up
-                    ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-                    : 'border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400'
-            )}
-            title={t(up ? 'rankUp' : 'rankDown', {
-                steps: Math.abs(score),
-                // 一档的寿命要与后端 routeScoreStepTTL 一致(见 SCORE_STEP_TTL_MS)：
-                // 提示里说清"它自己会走回去"，用户才不会以为这个负分是永久判决。
-                minutes: SCORE_STEP_TTL_MS / 60_000,
-            })}
-        >
-            {up ? <ArrowUp className="size-2.5" /> : <ArrowDown className="size-2.5" />}
-            {Math.abs(score)}
-        </Badge>
+        <Tooltip>
+            <TooltipTrigger asChild>
+                <Badge
+                    variant="outline"
+                    aria-label={title}
+                    className={cn(
+                        'shrink-0 gap-0.5 px-1 py-0 text-[10px] font-medium tabular-nums',
+                        up
+                            ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+                            : 'border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400'
+                    )}
+                >
+                    {up ? <ArrowUp className="size-2.5" /> : <ArrowDown className="size-2.5" />}
+                    {Math.abs(score)}
+                </Badge>
+            </TooltipTrigger>
+            <TooltipContent>{title}</TooltipContent>
+        </Tooltip>
     );
 }
 
@@ -204,12 +219,17 @@ function RankMark({ score }: { score: number }) {
 // 与当前使用圆点并列而非互斥: 强制成员在冷却期间会让位给别的成员, 此时它仍带强制标记但不是当前成员。
 function PinnedMark({ label }: { label: string }) {
     return (
-        <Badge
-            variant="outline"
-            className="shrink-0 gap-0.5 px-1 py-0 text-[10px] font-medium border-primary/30 bg-primary/10 text-primary"
-            title={label}
-        >
-            <Pin className="size-2.5" />
-        </Badge>
+        <Tooltip>
+            <TooltipTrigger asChild>
+                <Badge
+                    variant="outline"
+                    aria-label={label}
+                    className="shrink-0 gap-0.5 px-1 py-0 text-[10px] font-medium border-primary/30 bg-primary/10 text-primary"
+                >
+                    <Pin className="size-2.5" />
+                </Badge>
+            </TooltipTrigger>
+            <TooltipContent>{label}</TooltipContent>
+        </Tooltip>
     );
 }

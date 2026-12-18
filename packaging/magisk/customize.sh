@@ -2,7 +2,7 @@
 # Magisk installer entrypoint. Keep this file POSIX ash compatible.
 
 ui_print "*******************************"
-ui_print " Octopus v0.13.17.1-magisk.4 (ARM64)"
+ui_print " Octopus v0.13.17.1-magisk.5 (ARM64)"
 ui_print "*******************************"
 
 ARCH="$(getprop ro.product.cpu.abi 2>/dev/null)"

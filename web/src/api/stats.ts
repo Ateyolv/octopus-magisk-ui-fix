@@ -1,7 +1,7 @@
 import { queryOptions, useQuery } from '@tanstack/react-query';
 import { apiRequest } from './client';
 import { statsDailyQueryOptions, statsHourlyQueryOptions, statsTotalQueryOptions } from './queries';
-import { formatCount, formatMoney, formatPercent, formatTime } from '@/lib/utils';
+import { formatCount, formatPercent, formatTime } from '@/lib/utils';
 
 /**
  * 统计数据
@@ -12,8 +12,6 @@ export interface StatsMetrics {
     cached_token: number;
     cache_write_token: number;
     output_token: number;
-    input_cost: number;
-    output_cost: number;
     wait_time: number;
     request_success: number;
     request_failed: number;
@@ -24,15 +22,12 @@ export interface StatsMetricsFormatted {
     cached_token: ReturnType<typeof formatCount>;
     cache_write_token: ReturnType<typeof formatCount>;
     output_token: ReturnType<typeof formatCount>;
-    input_cost: ReturnType<typeof formatMoney>;
-    output_cost: ReturnType<typeof formatMoney>;
     wait_time: ReturnType<typeof formatTime>;
     request_success: ReturnType<typeof formatCount>;
     request_failed: ReturnType<typeof formatCount>;
 
     request_count: ReturnType<typeof formatCount>;
     total_token: ReturnType<typeof formatCount>;
-    total_cost: ReturnType<typeof formatMoney>;
     // cache_rate 是缓存命中率百分比。原始值也一并保留: 渠道榜与模型榜要跨条目合并, 只能先按 raw 求和再重算。
     cache_rate: ReturnType<typeof formatPercent>;
 }
@@ -46,9 +41,6 @@ export function formatStatsMetrics(metrics: StatsMetrics): StatsMetricsFormatted
         cache_write_token: formatCount(metrics.cache_write_token),
         output_token: formatCount(metrics.output_token),
         total_token: formatCount(metrics.input_token + metrics.output_token),
-        input_cost: formatMoney(metrics.input_cost),
-        output_cost: formatMoney(metrics.output_cost),
-        total_cost: formatMoney(metrics.input_cost + metrics.output_cost),
         wait_time: formatTime(metrics.wait_time),
         request_success: formatCount(metrics.request_success),
         request_failed: formatCount(metrics.request_failed),

@@ -4,7 +4,7 @@ import type { LucideIcon } from 'lucide-react';
 import { Home, Radio, FolderTree, Settings, Logs, Activity } from 'lucide-react';
 
 // Page 表示应用支持的固定页面集合。
-export type Page = 'home' | 'channel' | 'group' | 'model' | 'probe' | 'log' | 'setting';
+export type Page = 'home' | 'channel' | 'group' | 'probe' | 'log' | 'setting';
 
 // NavItem 描述导航按钮使用的页面标识、文案和图标。
 type NavItem = { id: Page; label: string; icon: LucideIcon };
@@ -37,7 +37,7 @@ export const useAppStore = create<AppState>()(
                 const persisted = persistedState as Partial<AppState>;
                 return {
                     ...currentState,
-                    currentPage: persisted.currentPage === 'model' ? 'setting' : (persisted.currentPage ?? currentState.currentPage),
+                    currentPage: (persisted.currentPage as string) === 'model' ? 'setting' : (persisted.currentPage ?? currentState.currentPage),
                 };
             },
         }

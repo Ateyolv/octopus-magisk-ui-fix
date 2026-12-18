@@ -13,7 +13,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 MODULE = ROOT / "packaging/magisk"
-VERSION = "v0.13.17.1-magisk.4"
+VERSION = "v0.13.17.1-magisk.5"
 
 def digest(path):
     result = hashlib.sha256()
@@ -137,7 +137,7 @@ def main():
     e2e_copy = output / 'E2E测试报告.json'
     shutil.copyfile(ROOT / 'validation/e2e-report.json', e2e_copy)
     manifest = {
-        'version': VERSION, 'upstream_commit': '8b2b901ac5bd40119c076cad13f3c0f1e6e71c8c+github-image-merge-autostart-fix',
+        'version': VERSION, 'upstream_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
         'platform': 'android/arm64', 'android_min_api': 28, 'cgo': True,
         'binary_sha256': binary_hash, 'binary_bytes': binary.stat().st_size,
         'native_validation': report.get('native_validation'),

@@ -512,7 +512,14 @@ export const GroupCard = memo(function GroupCard({ group, now }: { group: Group;
                     isTouchDevice && 'cursor-pointer select-none active:bg-muted/50 transition-colors',
                 )}
                 onClick={handleTitleClick}
+                onKeyDown={(event) => {
+                    if (!isTouchDevice || event.target !== event.currentTarget || (event.key !== 'Enter' && event.key !== ' ')) return;
+                    event.preventDefault();
+                    event.stopPropagation();
+                    setActiveGroup(expanded ? null : group.id);
+                }}
                 role={isTouchDevice ? 'button' : undefined}
+                tabIndex={isTouchDevice ? 0 : undefined}
                 aria-expanded={isTouchDevice ? expanded : undefined}
             >
                 <div className="relative flex-1 mr-0.5 min-w-0 group/title">

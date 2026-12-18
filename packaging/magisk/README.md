@@ -1,6 +1,6 @@
 # Octopus Magisk 模块（ARM64）
 
-这是 Octopus v0.13.17.1-magisk.4 的 **service-only** 模块：不挂载系统文件、不用 Zygisk、不调用 `su`，不修改系统设置、SELinux 或防火墙。仅支持 ARM64 与 Android 9/API 28 及以上；服务默认监听 `127.0.0.1:8080`。
+这是 Octopus v0.13.17.1-magisk.5 的 **service-only** 模块：不挂载系统文件、不用 Zygisk、不调用 `su`，不修改系统设置、SELinux 或防火墙。仅支持 ARM64 与 Android 9/API 28 及以上；服务默认监听 `127.0.0.1:8080`。
 
 ## 开机启动和首次登录
 
