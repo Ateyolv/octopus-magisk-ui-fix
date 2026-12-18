@@ -1,31 +1,31 @@
 {
-  "version": "v0.13.17.1-magisk.4",
-  "upstream_commit": "8b2b901ac5bd40119c076cad13f3c0f1e6e71c8c+github-image-merge-autostart-fix",
+  "version": "v0.13.17.1-magisk.5",
+  "upstream_commit": "Ateyolv pricing/touch branch merged into the source snapshot that contains the local autostart, UI and request-log changes; exact final source SHA is recorded by build-manifest.json.",
   "checks": [
     {
       "name": "go_all_packages",
       "status": "pass",
-      "detail": "go test ./... passed on the merged v0.13.17.1 working tree including GitHub image relay integration and regression tests."
+      "detail": "go test ./... passed on the final merged source, including tests for request-log toggles, disabled pricing compatibility/backup, and usage metrics without pricing."
     },
     {
       "name": "android_arm64_build",
       "status": "pass",
-      "detail": "Built merged Android/Bionic arm64 PIE with CGO, API 28 and NDK r28c; ELF interpreter is /system/bin/linker64 and all LOAD segments are 16 KiB aligned."
+      "detail": "Built final Android/Bionic ARM64 PIE with CGO, API 28 and NDK r28c; ELF interpreter is /system/bin/linker64 and LOAD segments use 16 KiB alignment."
     },
     {
       "name": "android_elf_static_inspection",
       "status": "pass",
-      "detail": "AArch64 PIE links libc.so, libdl.so and liblog.so; merged image/autostart binary SHA256 6d787c6123516ff998e5d2a137e4df2f3fdef36270c7bba1f725a1ce9f7e4fb4."
+      "detail": "Final Android AArch64 PIE links libc.so, libdl.so and liblog.so; exact binary SHA256 is recorded in the final build manifest."
     },
     {
       "name": "frontend_build",
       "status": "pass",
-      "detail": "Locked frontend dependencies installed; TypeScript check and production build passed with prior UI and log-toggle changes included."
+      "detail": "Final TypeScript check and production build passed; Service Worker CACHE_VERSION includes the final source revision."
     },
     {
       "name": "frontend_existing_cjs_tests",
       "status": "pass",
-      "detail": "Existing group-editor-help CJS regression: 3 tests passed, 0 failed."
+      "detail": "Final touch/group-help suite: 15 tests passed, 0 failed."
     },
     {
       "name": "frontend_existing_ts_tests",
@@ -40,12 +40,12 @@
     {
       "name": "magisk_busybox_ash_suite",
       "status": "pass",
-      "detail": "BusyBox 1.36.1 ash installer and lifecycle suite passed, including the fixed absolute shell/nohup boot path."
+      "detail": "BusyBox 1.36.1 ash installer/lifecycle suite passed with fixed absolute boot shell/nohup paths and supervisor tests."
     },
     {
       "name": "linux_arm64_full_e2e",
       "status": "pass",
-      "detail": "Fresh merged Linux ARM64 E2E: 48 checks passed, 0 failed, 0 blocked; 18 JSON/SSE cross-protocol relays, auth, statistics, restart/password persistence and startup failure paths passed."
+      "detail": "Fresh merged Linux ARM64 E2E: 48 checks passed, 0 failed, 0 blocked; new requests accrue zero cost, /v1/models remains available, removed pricing APIs stay absent, and restart/password/statistics paths pass."
     },
     {
       "name": "kernelsu_runtime_staging_manifest",
@@ -58,13 +58,18 @@
       "detail": "git diff --check passed."
     },
     {
-      "name": "github_image_endpoints_regression",
+      "name": "github_pricing_and_touch_hints_merge",
       "status": "pass",
-      "detail": "The GitHub feat/images-endpoint-passthrough branch adds the OpenAI image generations/edits feature. Its relevant behavior is integrated in the current v0.13.17.1 code with channel-specific paths, multipart model rewriting, client-header forwarding, query preservation, bounded request logging and image protocol grants. New tests cover both registered routes, configured generation/edit paths, multipart preservation/model rewrite, upstream auth/header/query/path and response handling."
+      "detail": "Merged the intended Ateyolv/octopus-magisk-ui-fix commits 12542f6 and 56105ed with the current source. Removed price/monetary runtime UI and API; preserved historical DB/backup cost fields. Touch/keyboard help, long-press tooltips and four-protocol grant explanations remain."
+    },
+    {
+      "name": "legacy_pricing_data_compatibility",
+      "status": "pass",
+      "detail": "Dedicated Go tests verify legacy LLMInfo, APIKey.MaxCost and historical Stats cost columns survive DB/backup round trips; new usage keeps token/cache stats with zero monetary calculation."
     }
   ],
   "native_validation": {
     "status": "not_run",
-    "reason": "No real-device Magisk install, Android service boot, Android ELF execution, DNS/TLS or SELinux test was performed. The phone shell tool refused to run because it detected an unresolved previous interrupted task; the current workspace is an Ubuntu proot environment. Host and isolated harness tests do not establish native-device compatibility."
+    "reason": "The final v0.13.17.1-magisk.5 package was not installed on a physical Android device in this run. Host tests, BusyBox ash, ELF inspection and loopback E2E do not prove native boot, SELinux, DNS/TLS or ROM-specific behavior."
   }
 }

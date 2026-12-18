@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "started_at": "2026-12-18T05:20:08.346456+00:00",
-  "finished_at": "2026-12-18T05:20:15.316999+00:00",
-  "binary": "/tmp/octopus-linux-arm64-image-merge",
-  "binary_sha256": "9520ca960098c80622e03d2ed3bb30662e37c27b5c47031bde53e2eaa3a59d20",
+  "started_at": "2026-12-18T07:08:38.695349+00:00",
+  "finished_at": "2026-12-18T07:08:43.302174+00:00",
+  "binary": "/tmp/octopus-linux-arm64-final-bc43030",
+  "binary_sha256": "e40c2acb7fa73f89fce6772c569122fefcd812339c5981d89a697d4f21207203",
   "host_platform": "Linux-4.14.356-openela-rc1-PooWeR-aarch64-with-glibc2.39",
   "scope": "Linux ARM64 isolated process E2E; no native Android/Magisk installation validation",
   "result": "pass",
@@ -17,7 +17,7 @@
       "name": "linux_arm64_binary",
       "status": "pass",
       "evidence": {
-        "sha256": "9520ca960098c80622e03d2ed3bb30662e37c27b5c47031bde53e2eaa3a59d20",
+        "sha256": "e40c2acb7fa73f89fce6772c569122fefcd812339c5981d89a697d4f21207203",
         "elf": "Linux AArch64",
         "host": "aarch64"
       },
@@ -29,19 +29,19 @@
       "evidence": {
         "runtime_isolation": true,
         "mock_host": "127.0.0.1",
-        "gateway_port": 38861,
-        "mock_port": 42211
+        "gateway_port": 44033,
+        "mock_port": 46597
       },
-      "duration_seconds": 0.013
+      "duration_seconds": 0.01
     },
     {
       "name": "initial_start_healthz",
       "status": "pass",
       "evidence": {
         "status": 200,
-        "version": "v0.13.17.1-magisk.4"
+        "version": "v0.13.17.1-magisk.5-bc4303040ed5"
       },
-      "duration_seconds": 0.415
+      "duration_seconds": 0.206
     },
     {
       "name": "initial_web_assets_identity_and_gzip",
@@ -55,19 +55,19 @@
             "sha256": "472c683fcc1cc6db1e54e4e81f428d2a526e0981ce7951a5db421563d19a4ce5"
           },
           {
-            "path": "/assets/dist-4PDKUWbO.js",
-            "bytes": 161183,
-            "sha256": "58d554afcf1553cb857069a9315ab17b6daf95ad1344ee1444c2483e3820707b"
+            "path": "/assets/dist-Bw1UeUAQ.js",
+            "bytes": 163001,
+            "sha256": "50462619aee05e8ca6dff441167a20c89ee3fd458b304bb45e7567e09f891be8"
           },
           {
-            "path": "/assets/index-1zHyW4kT.css",
-            "bytes": 100886,
-            "sha256": "ed115118ac543754313c1f4986603215f65ecf1e70686e04fdf1accc5f2d84c6"
+            "path": "/assets/index-Be0miWD7.css",
+            "bytes": 101230,
+            "sha256": "b4012575c8a722195ebf52e826375013bdf0090f7fde3c232057731fce2f5e5e"
           },
           {
-            "path": "/assets/index-Km5B_BEW.js",
-            "bytes": 374244,
-            "sha256": "54eccd6a4deb6e38312d0262e94cc93a8a27248d856abdf497217bd576db0f24"
+            "path": "/assets/index-DOTRx5KF.js",
+            "bytes": 363088,
+            "sha256": "01c5306295cb219371b2ff353e1c6825be1c878c9cc4f0a53121f35d4ab1586b"
           },
           {
             "path": "/favicon.ico",
@@ -76,13 +76,13 @@
           },
           {
             "path": "/manifest.json",
-            "bytes": 2364,
-            "sha256": "e579b79bb95d3495f28b653f5ae2cabc53ad6c5d9c11edce3c43ba200274d9d9"
+            "bytes": 2110,
+            "sha256": "f6e06babf6109bb514761ba9afa0517e3049b26c2cfd8c9514881b6affc28d5c"
           }
         ],
         "external_references_not_fetched": []
       },
-      "duration_seconds": 0.139
+      "duration_seconds": 0.057
     },
     {
       "name": "unauthenticated_management_rejected",
@@ -109,10 +109,6 @@
           "status": 401
         },
         {
-          "path": "/api/v1/model/list",
-          "status": 401
-        },
-        {
           "path": "/api/v1/stats/total",
           "status": 401
         },
@@ -121,7 +117,7 @@
           "status": 401
         }
       ],
-      "duration_seconds": 0.025
+      "duration_seconds": 0.012
     },
     {
       "name": "default_admin_password_rejected",
@@ -129,7 +125,7 @@
       "evidence": {
         "status": 401
       },
-      "duration_seconds": 0.264
+      "duration_seconds": 0.101
     },
     {
       "name": "update_routes_anonymous_disabled",
@@ -184,7 +180,7 @@
           }
         ]
       },
-      "duration_seconds": 0.782
+      "duration_seconds": 0.537
     },
     {
       "name": "initial_random_password_login",
@@ -192,7 +188,7 @@
       "evidence": {
         "status": 200
       },
-      "duration_seconds": 0.337
+      "duration_seconds": 0.096
     },
     {
       "name": "update_routes_authenticated_disabled",
@@ -247,7 +243,7 @@
           }
         ]
       },
-      "duration_seconds": 0.717
+      "duration_seconds": 0.524
     },
     {
       "name": "create_models_channels_groups_apikey",
@@ -259,7 +255,7 @@
         "api_key_id": 1,
         "upstreams": "loopback mock only"
       },
-      "duration_seconds": 0.139
+      "duration_seconds": 0.07
     },
     {
       "name": "relay_chat_to_chat_json",
@@ -273,7 +269,7 @@
         "mock_calls": 1,
         "response_bytes": 335
       },
-      "duration_seconds": 0.013
+      "duration_seconds": 0.009
     },
     {
       "name": "relay_chat_to_chat_sse",
@@ -287,7 +283,7 @@
         "mock_calls": 1,
         "response_bytes": 1017
       },
-      "duration_seconds": 0.009
+      "duration_seconds": 0.007
     },
     {
       "name": "relay_responses_to_chat_json",
@@ -301,7 +297,7 @@
         "mock_calls": 1,
         "response_bytes": 451
       },
-      "duration_seconds": 0.017
+      "duration_seconds": 0.007
     },
     {
       "name": "relay_responses_to_chat_sse",
@@ -315,7 +311,7 @@
         "mock_calls": 1,
         "response_bytes": 2584
       },
-      "duration_seconds": 0.018
+      "duration_seconds": 0.008
     },
     {
       "name": "relay_messages_to_chat_json",
@@ -329,7 +325,7 @@
         "mock_calls": 1,
         "response_bytes": 349
       },
-      "duration_seconds": 0.017
+      "duration_seconds": 0.005
     },
     {
       "name": "relay_messages_to_chat_sse",
@@ -343,7 +339,7 @@
         "mock_calls": 1,
         "response_bytes": 1099
       },
-      "duration_seconds": 0.03
+      "duration_seconds": 0.008
     },
     {
       "name": "relay_chat_to_responses_json",
@@ -357,7 +353,7 @@
         "mock_calls": 1,
         "response_bytes": 336
       },
-      "duration_seconds": 0.015
+      "duration_seconds": 0.009
     },
     {
       "name": "relay_chat_to_responses_sse",
@@ -371,7 +367,7 @@
         "mock_calls": 1,
         "response_bytes": 1252
       },
-      "duration_seconds": 0.018
+      "duration_seconds": 0.008
     },
     {
       "name": "relay_responses_to_responses_json",
@@ -385,7 +381,7 @@
         "mock_calls": 1,
         "response_bytes": 440
       },
-      "duration_seconds": 0.015
+      "duration_seconds": 0.004
     },
     {
       "name": "relay_responses_to_responses_sse",
@@ -399,7 +395,7 @@
         "mock_calls": 1,
         "response_bytes": 2274
       },
-      "duration_seconds": 0.016
+      "duration_seconds": 0.009
     },
     {
       "name": "relay_messages_to_responses_json",
@@ -413,7 +409,7 @@
         "mock_calls": 1,
         "response_bytes": 350
       },
-      "duration_seconds": 0.015
+      "duration_seconds": 0.006
     },
     {
       "name": "relay_messages_to_responses_sse",
@@ -427,7 +423,7 @@
         "mock_calls": 1,
         "response_bytes": 1100
       },
-      "duration_seconds": 0.013
+      "duration_seconds": 0.007
     },
     {
       "name": "relay_chat_to_messages_json",
@@ -441,7 +437,7 @@
         "mock_calls": 1,
         "response_bytes": 325
       },
-      "duration_seconds": 0.011
+      "duration_seconds": 0.007
     },
     {
       "name": "relay_chat_to_messages_sse",
@@ -455,7 +451,7 @@
         "mock_calls": 1,
         "response_bytes": 1482
       },
-      "duration_seconds": 0.012
+      "duration_seconds": 0.005
     },
     {
       "name": "relay_responses_to_messages_json",
@@ -469,7 +465,7 @@
         "mock_calls": 1,
         "response_bytes": 441
       },
-      "duration_seconds": 0.014
+      "duration_seconds": 0.006
     },
     {
       "name": "relay_responses_to_messages_sse",
@@ -483,7 +479,7 @@
         "mock_calls": 1,
         "response_bytes": 2908
       },
-      "duration_seconds": 0.015
+      "duration_seconds": 0.009
     },
     {
       "name": "relay_messages_to_messages_json",
@@ -497,7 +493,7 @@
         "mock_calls": 1,
         "response_bytes": 348
       },
-      "duration_seconds": 0.01
+      "duration_seconds": 0.005
     },
     {
       "name": "relay_messages_to_messages_sse",
@@ -511,7 +507,7 @@
         "mock_calls": 1,
         "response_bytes": 899
       },
-      "duration_seconds": 0.011
+      "duration_seconds": 0.006
     },
     {
       "name": "request_token_and_channel_statistics",
@@ -523,9 +519,9 @@
           "cached_token": 0,
           "cache_write_token": 0,
           "output_token": 72,
-          "input_cost": 2.1599999999999996e-05,
-          "output_cost": 1.4400000000000008e-05,
-          "wait_time": 170,
+          "input_cost": 0,
+          "output_cost": 0,
+          "wait_time": 71,
           "request_success": 18,
           "request_failed": 0
         },
@@ -533,7 +529,7 @@
         "channel_count": 3,
         "api_key_success": 18
       },
-      "duration_seconds": 0.018
+      "duration_seconds": 0.007
     },
     {
       "name": "sigterm_initial_shutdown",
@@ -543,16 +539,16 @@
         "signal": "SIGTERM",
         "binary_unchanged": true
       },
-      "duration_seconds": 0.214
+      "duration_seconds": 0.125
     },
     {
       "name": "restart_healthz",
       "status": "pass",
       "evidence": {
         "status": 200,
-        "version": "v0.13.17.1-magisk.4"
+        "version": "v0.13.17.1-magisk.5-bc4303040ed5"
       },
-      "duration_seconds": 0.111
+      "duration_seconds": 0.104
     },
     {
       "name": "initial_password_survives_restart",
@@ -560,7 +556,7 @@
       "evidence": {
         "status": 200
       },
-      "duration_seconds": 0.156
+      "duration_seconds": 0.107
     },
     {
       "name": "database_configuration_and_stats_survive_restart",
@@ -569,7 +565,8 @@
         "groups": 3,
         "channels": 3,
         "api_key_persisted": true,
-        "model_prices_persisted": true,
+        "client_model_catalogue_persisted": true,
+        "runtime_pricing_disabled": true,
         "config_unchanged": true,
         "statistics": {
           "ID": 1,
@@ -577,14 +574,14 @@
           "cached_token": 0,
           "cache_write_token": 0,
           "output_token": 72,
-          "input_cost": 2.1599999999999996e-05,
-          "output_cost": 1.4400000000000008e-05,
-          "wait_time": 170,
+          "input_cost": 0,
+          "output_cost": 0,
+          "wait_time": 71,
           "request_success": 18,
           "request_failed": 0
         }
       },
-      "duration_seconds": 0.019
+      "duration_seconds": 0.016
     },
     {
       "name": "password_change_old_password_rejected",
@@ -593,7 +590,7 @@
         "new_password_accepted": true,
         "old_password_rejected": true
       },
-      "duration_seconds": 0.445
+      "duration_seconds": 0.398
     },
     {
       "name": "sigterm_after_password_change",
@@ -603,16 +600,16 @@
         "signal": "SIGTERM",
         "binary_unchanged": true
       },
-      "duration_seconds": 0.206
+      "duration_seconds": 0.082
     },
     {
       "name": "password_restart_healthz",
       "status": "pass",
       "evidence": {
         "status": 200,
-        "version": "v0.13.17.1-magisk.4"
+        "version": "v0.13.17.1-magisk.5-bc4303040ed5"
       },
-      "duration_seconds": 0.11
+      "duration_seconds": 0.106
     },
     {
       "name": "old_password_rejected_after_restart",
@@ -620,7 +617,7 @@
       "evidence": {
         "status": 401
       },
-      "duration_seconds": 0.224
+      "duration_seconds": 0.19
     },
     {
       "name": "changed_password_survives_restart",
@@ -628,7 +625,7 @@
       "evidence": {
         "status": 200
       },
-      "duration_seconds": 0.29
+      "duration_seconds": 0.188
     },
     {
       "name": "database_stats_survive_password_restart",
@@ -637,7 +634,8 @@
         "groups": 3,
         "channels": 3,
         "api_key_persisted": true,
-        "model_prices_persisted": true,
+        "client_model_catalogue_persisted": true,
+        "runtime_pricing_disabled": true,
         "config_unchanged": true,
         "statistics": {
           "ID": 1,
@@ -645,14 +643,14 @@
           "cached_token": 0,
           "cache_write_token": 0,
           "output_token": 72,
-          "input_cost": 2.1599999999999996e-05,
-          "output_cost": 1.4400000000000008e-05,
-          "wait_time": 170,
+          "input_cost": 0,
+          "output_cost": 0,
+          "wait_time": 71,
           "request_success": 18,
           "request_failed": 0
         }
       },
-      "duration_seconds": 0.042
+      "duration_seconds": 0.029
     },
     {
       "name": "relay_after_password_restart",
@@ -666,7 +664,7 @@
         "mock_calls": 1,
         "response_bytes": 335
       },
-      "duration_seconds": 0.016
+      "duration_seconds": 0.013
     },
     {
       "name": "sigterm_final_shutdown",
@@ -676,7 +674,7 @@
         "signal": "SIGTERM",
         "binary_unchanged": true
       },
-      "duration_seconds": 0.23
+      "duration_seconds": 0.135
     },
     {
       "name": "startup_fails_malformed_config",
@@ -685,7 +683,7 @@
         "exit_code": 1,
         "false_success": false
       },
-      "duration_seconds": 0.07
+      "duration_seconds": 0.035
     },
     {
       "name": "startup_fails_invalid_database",
@@ -694,7 +692,7 @@
         "exit_code": 1,
         "false_success": false
       },
-      "duration_seconds": 0.072
+      "duration_seconds": 0.069
     },
     {
       "name": "startup_fails_port_conflict",
@@ -703,7 +701,7 @@
         "exit_code": 1,
         "false_success": false
       },
-      "duration_seconds": 0.477
+      "duration_seconds": 0.323
     },
     {
       "name": "startup_fails_bad_password_permissions",
@@ -712,7 +710,7 @@
         "exit_code": 1,
         "false_success": false
       },
-      "duration_seconds": 0.227
+      "duration_seconds": 0.169
     },
     {
       "name": "startup_fails_missing_password_file",
@@ -721,15 +719,15 @@
         "exit_code": 1,
         "false_success": false
       },
-      "duration_seconds": 0.226
+      "duration_seconds": 0.167
     },
     {
       "name": "binary_hash_unchanged",
       "status": "pass",
       "evidence": {
-        "sha256": "9520ca960098c80622e03d2ed3bb30662e37c27b5c47031bde53e2eaa3a59d20"
+        "sha256": "e40c2acb7fa73f89fce6772c569122fefcd812339c5981d89a697d4f21207203"
       },
-      "duration_seconds": 0.247
+      "duration_seconds": 0.127
     },
     {
       "name": "safe_cleanup",
@@ -738,7 +736,7 @@
         "runtime_data_removed": true,
         "all_processes_reaped": true
       },
-      "duration_seconds": 0.455
+      "duration_seconds": 0.47
     }
   ],
   "mock_calls": [

@@ -75,7 +75,19 @@ def main():
             name = path.relative_to(stage).as_posix()
             add_file(archive, path, name, name.endswith('.sh') or name in ('bin/octopus', 'META-INF/com/google/android/update-binary'))
     tracked = subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0')
-    sources = {name for name in tracked if name}
+    sources = set()
+    for name in tracked:
+        if not name:
+            continue
+        parts = Path(name).parts
+        if (
+            any(part.startswith('results-full-') or part in ('test-results', '__pycache__') for part in parts)
+            or any(part.startswith('ksu-install-repro') for part in parts)
+            or '/bin/' in name
+            or name.endswith(('.pyc', '.zip', '.log'))
+        ):
+            continue
+        sources.add(name)
     for folder in ('packaging', 'static/out'):
         for path in (ROOT / folder).rglob('*'):
             if path.is_file() and not path.is_symlink():
@@ -128,7 +140,11 @@ def main():
         source_names = archive.namelist()
         assert 'octopus/internal/op/user.go' in source_names
         assert 'octopus/packaging/tests/e2e.py' in source_names
-        assert not any('results-full-' in name or '/test-results/' in name for name in source_names)
+        assert not any(
+            'results-full-' in name or '/test-results/' in name or '/__pycache__/' in name
+            or '/bin/' in name or 'ksu-install-repro' in name or name.endswith(('.pyc', '.log'))
+            for name in source_names
+        )
     if stage != output / 'payload':
         raise RuntimeError('Unexpected payload staging path')
     shutil.rmtree(stage)

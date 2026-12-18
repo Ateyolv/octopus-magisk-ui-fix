@@ -551,8 +551,9 @@ class Runner:
             channel = self.client.api("GET", f"/api/v1/channel/detail/{info['channel_id']}")
             require(channel["models"] == ["upstream-" + fmt] and channel["keys"][0]["key"] == self.upstream_key,
                     "channel model or credential lost after restart")
-        models = self.client.api("GET")
-        require({"upstream-" + x for x in FORMATS} <= {m["name"] for m in models}, "model prices lost after restart")
+        status, _, raw = self.client.request("GET", "/v1/models", headers={"Authorization": "Bearer " + self.api_key})
+        require(status == 200, "client model catalogue unavailable after restart")
+        require({"e2e-" + x for x in FORMATS} <= {m["id"] for m in json.loads(raw)["data"]}, "client model catalogue lost groups")
         keys = self.client.api("GET", "/api/v1/apikey/list")
         require(any(k["id"] == self.key_id and k["api_key"] == self.api_key for k in keys), "API key lost after restart")
         current = self.client.api("GET", "/api/v1/stats/total")
