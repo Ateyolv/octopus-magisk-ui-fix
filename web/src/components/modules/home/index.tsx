@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { Copy, Download, Eye, EyeOff, Loader2, Share2, X } from 'lucide-react';
-import { snapdom } from '@zumer/snapdom';
 import { toast } from 'sonner';
 import { useTranslations } from 'use-intl';
 import dayjs from 'dayjs';
@@ -15,7 +14,7 @@ import { useHomeViewStore } from './store';
 // HomeSections 汇总首页各统计区块, 屏内正文与分享图舞台共用。
 function HomeSections() {
     return (
-        <div className="@container/home space-y-6">
+        <div className="@container/home space-y-4">
             <Total />
             <Activity />
             <StatsChart />
@@ -27,7 +26,7 @@ function HomeSections() {
 // Home 渲染首页统计正文。
 export function Home() {
     return (
-        <div className="h-full min-h-0 overflow-y-auto overscroll-contain rounded-t-3xl pb-24 md:pb-4">
+        <div className="h-full min-h-0 overflow-y-auto overscroll-contain rounded-t-3xl pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-4">
             <HomeSections />
         </div>
     );
@@ -48,27 +47,33 @@ export function HomeActions() {
         if (preview) URL.revokeObjectURL(preview.url);
     }, [preview]);
 
-    // 屏外副本在自身树内按固定宽度布局, 图表和栅格都不受当前窗口宽度影响; 等其动画结束后截图。
+    // 图表与统计数字不再做逐帧动画; 分享时等屏外舞台完成两帧布局后再加载截图库。
     useEffect(() => {
         if (!isStaged) return;
 
         let cancelled = false;
-        const timer = window.setTimeout(async () => {
-            if (cancelled || !stageRef.current) return;
-            try {
-                const blob = await snapdom.toBlob(stageRef.current, { type: 'png', scale: 2, embedFonts: true });
-                if (!cancelled) setPreview({ url: URL.createObjectURL(blob), blob });
-            } catch (error) {
-                if (!cancelled) toast.error(error instanceof Error ? error.message : String(error));
-            } finally {
-                if (!cancelled) setIsStaged(false);
-            }
-            // snapdom 只序列化当前 DOM, 不推进动画, 故等副本自身动画跑完: 趋势图 1500ms, 数字 800ms, 余量 300ms。
-        }, 1800);
+        let firstFrame = 0;
+        let secondFrame = 0;
+        firstFrame = window.requestAnimationFrame(() => {
+            secondFrame = window.requestAnimationFrame(async () => {
+                if (cancelled || !stageRef.current) return;
+                try {
+                    const { snapdom } = await import('@zumer/snapdom');
+                    if (cancelled || !stageRef.current) return;
+                    const blob = await snapdom.toBlob(stageRef.current, { type: 'png', scale: 2, embedFonts: true });
+                    if (!cancelled) setPreview({ url: URL.createObjectURL(blob), blob });
+                } catch (error) {
+                    if (!cancelled) toast.error(error instanceof Error ? error.message : String(error));
+                } finally {
+                    if (!cancelled) setIsStaged(false);
+                }
+            });
+        });
 
         return () => {
             cancelled = true;
-            window.clearTimeout(timer);
+            window.cancelAnimationFrame(firstFrame);
+            window.cancelAnimationFrame(secondFrame);
         };
     }, [isStaged]);
 

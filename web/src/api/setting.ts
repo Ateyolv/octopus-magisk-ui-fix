@@ -17,6 +17,7 @@ export const SettingKey = {
     ModelFilter: 'model_filter',
     IQProbePrompt: 'iq_probe_prompt',
     IQProbeAnswer: 'iq_probe_answer',
+    RequestLogEnabled: 'request_log_enabled',
 } as const;
 
 /**

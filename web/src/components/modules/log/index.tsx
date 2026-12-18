@@ -39,7 +39,7 @@ export function Log() {
                     layout="list"
                     columns={{ default: 1 }}
                     estimateItemHeight={104}
-                    overscan={8}
+                    overscan={4}
                     getItemKey={(log) => `log-${log.id}`}
                     renderItem={(log) => <LogCard log={log} />}
                 />

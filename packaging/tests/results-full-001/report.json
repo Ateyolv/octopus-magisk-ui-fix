@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-12-16T05:56:06.691084+00:00",
+  "finished_at": "2026-12-16T05:56:07.221162+00:00",
+  "binary": "/root/workspace/octopus-build-v013171/packaging/magisk/bin/octopus",
+  "binary_sha256": "82a1232eb97c64d28dd8472f8b46ffc6729336391e746586bd0becd2f68cc172",
+  "host_platform": "Linux-4.14.356-openela-rc1-PooWeR-aarch64-with-glibc2.39",
+  "scope": "Linux ARM64 isolated process E2E; no native Android/Magisk installation validation",
+  "result": "fail",
+  "counts": {
+    "pass": 3,
+    "fail": 1,
+    "blocked": 1
+  },
+  "checks": [
+    {
+      "name": "linux_arm64_binary",
+      "status": "fail",
+      "error": "AssertionError: Android or unknown interpreter refused",
+      "duration_seconds": 0.002
+    },
+    {
+      "name": "isolation_and_mock",
+      "status": "pass",
+      "evidence": {
+        "runtime_isolation": true,
+        "mock_host": "127.0.0.1",
+        "gateway_port": 52793,
+        "mock_port": 42125
+      },
+      "duration_seconds": 0.026
+    },
+    {
+      "name": "gateway_e2e",
+      "status": "blocked",
+      "error": "binary validation, isolation or initial startup failed"
+    },
+    {
+      "name": "binary_hash_unchanged",
+      "status": "pass",
+      "evidence": {
+        "sha256": "82a1232eb97c64d28dd8472f8b46ffc6729336391e746586bd0becd2f68cc172"
+      },
+      "duration_seconds": 0.195
+    },
+    {
+      "name": "safe_cleanup",
+      "status": "pass",
+      "evidence": {
+        "runtime_data_removed": true,
+        "all_processes_reaped": true
+      },
+      "duration_seconds": 0.305
+    }
+  ],
+  "mock_calls": [],
+  "limitations": [
+    "No real upstream API use",
+    "No physical Android/Magisk installation executed"
+  ]
+}

@@ -1,0 +1,6 @@
+id=octopus
+name=Octopus API Hub
+version=v0.13.17.1-magisk.4
+versionCode=130174
+author=xiaocqaq / community packaging
+description=Octopus ARM64 service-only module

@@ -1,6 +1,9 @@
 package main
 
-import "github.com/bestruirui/octopus/cmd"
+import (
+	"github.com/bestruirui/octopus/cmd"
+	_ "time/tzdata" // Android services may not have a system zoneinfo database.
+)
 
 // Version v0.13.17.1
 // 合并上游 v0.13.13: 修复 CVE-2026-111943 —— axonhub/llm 依赖升到 20261022142814-128e5d7f533e,

@@ -1,0 +1,883 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-12-16T06:08:26.700784+00:00",
+  "finished_at": "2026-12-16T06:08:34.309763+00:00",
+  "binary": "/root/workspace/octopus-build-v013171/build/octopus-linux-test",
+  "binary_sha256": "e937ab7946d24bff6f9eeb53fcf47db2335f1d5a495d374e8323a04e2bb8e880",
+  "host_platform": "Linux-4.14.356-openela-rc1-PooWeR-aarch64-with-glibc2.39",
+  "scope": "Linux ARM64 isolated process E2E; no native Android/Magisk installation validation",
+  "result": "pass",
+  "counts": {
+    "pass": 48,
+    "fail": 0,
+    "blocked": 0
+  },
+  "checks": [
+    {
+      "name": "linux_arm64_binary",
+      "status": "pass",
+      "evidence": {
+        "sha256": "e937ab7946d24bff6f9eeb53fcf47db2335f1d5a495d374e8323a04e2bb8e880",
+        "elf": "Linux AArch64",
+        "host": "aarch64"
+      },
+      "duration_seconds": 0.0
+    },
+    {
+      "name": "isolation_and_mock",
+      "status": "pass",
+      "evidence": {
+        "runtime_isolation": true,
+        "mock_host": "127.0.0.1",
+        "gateway_port": 36885,
+        "mock_port": 40879
+      },
+      "duration_seconds": 0.011
+    },
+    {
+      "name": "initial_start_healthz",
+      "status": "pass",
+      "evidence": {
+        "status": 200,
+        "version": "v0.13.17.1-magisk.1"
+      },
+      "duration_seconds": 0.416
+    },
+    {
+      "name": "initial_web_assets_identity_and_gzip",
+      "status": "pass",
+      "evidence": {
+        "html_bytes": 4399,
+        "resources": [
+          {
+            "path": "/apple-icon.png",
+            "bytes": 6901,
+            "sha256": "472c683fcc1cc6db1e54e4e81f428d2a526e0981ce7951a5db421563d19a4ce5"
+          },
+          {
+            "path": "/assets/dist-45eFKVgE.js",
+            "bytes": 218694,
+            "sha256": "b1d26d405a9bcdff7ccf8fae13d3f43a73b466e4bb0aaf8a49a519f78ab0109c"
+          },
+          {
+            "path": "/assets/index-BL_mFUG6.css",
+            "bytes": 100534,
+            "sha256": "ff6becc841e55c3b9d5f923707ddc58ac5112e7c14031b397a359351f8ec5b5b"
+          },
+          {
+            "path": "/assets/index-CxpLHy_g.js",
+            "bytes": 450836,
+            "sha256": "2d1eaf09765c596729a5ad510e2911e254eef774655fcb25862d0be3f2ad9bcf"
+          },
+          {
+            "path": "/favicon.ico",
+            "bytes": 15086,
+            "sha256": "3a383b5ef9114bf6f66b83b54b5561f7f6fa102c8187e78f4a412b04a1c94b63"
+          },
+          {
+            "path": "/manifest.json",
+            "bytes": 2364,
+            "sha256": "e579b79bb95d3495f28b653f5ae2cabc53ad6c5d9c11edce3c43ba200274d9d9"
+          }
+        ],
+        "external_references_not_fetched": []
+      },
+      "duration_seconds": 0.155
+    },
+    {
+      "name": "unauthenticated_management_rejected",
+      "status": "pass",
+      "evidence": [
+        {
+          "path": "/api/v1/user/status",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/channel/stats",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/channel/grants",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/group/list",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/apikey/list",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/model/list",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/stats/total",
+          "status": 401
+        },
+        {
+          "path": "/v1/models",
+          "status": 401
+        }
+      ],
+      "duration_seconds": 0.023
+    },
+    {
+      "name": "default_admin_password_rejected",
+      "status": "pass",
+      "evidence": {
+        "status": 401
+      },
+      "duration_seconds": 0.257
+    },
+    {
+      "name": "update_routes_anonymous_disabled",
+      "status": "pass",
+      "evidence": {
+        "authenticated": false,
+        "paths": [
+          {
+            "path": "/api/v1/update",
+            "status": 404,
+            "binary_unchanged": true
+          },
+          {
+            "path": "/api/v1/update/",
+            "status": 404,
+            "binary_unchanged": true
+          },
+          {
+            "path": "/api/v1/update/update",
+            "status": 404,
+            "binary_unchanged": true
+          },
+          {
+            "path": "/api/v1/update/update/",
+            "status": 404,
+            "binary_unchanged": true
+          },
+          {
+            "path": "/API/v1/UPDATE",
+            "status": 404,
+            "binary_unchanged": true
+          },
+          {
+            "path": "/api/v1/Update/update",
+            "status": 404,
+            "binary_unchanged": true
+          },
+          {
+            "path": "/api//v1/update",
+            "status": 404,
+            "binary_unchanged": true
+          },
+          {
+            "path": "/api/v1//update/update",
+            "status": 404,
+            "binary_unchanged": true
+          },
+          {
+            "path": "/api/v1/update//update",
+            "status": 404,
+            "binary_unchanged": true
+          }
+        ]
+      },
+      "duration_seconds": 0.999
+    },
+    {
+      "name": "initial_random_password_login",
+      "status": "pass",
+      "evidence": {
+        "status": 200
+      },
+      "duration_seconds": 0.33
+    },
+    {
+      "name": "update_routes_authenticated_disabled",
+      "status": "pass",
+      "evidence": {
+        "authenticated": true,
+        "paths": [
+          {
+            "path": "/api/v1/update",
+            "status": 404,
+            "binary_unchanged": true
+          },
+          {
+            "path": "/api/v1/update/",
+            "status": 404,
+            "binary_unchanged": true
+          },
+          {
+            "path": "/api/v1/update/update",
+            "status": 404,
+            "binary_unchanged": true
+          },
+          {
+            "path": "/api/v1/update/update/",
+            "status": 404,
+            "binary_unchanged": true
+          },
+          {
+            "path": "/API/v1/UPDATE",
+            "status": 404,
+            "binary_unchanged": true
+          },
+          {
+            "path": "/api/v1/Update/update",
+            "status": 404,
+            "binary_unchanged": true
+          },
+          {
+            "path": "/api//v1/update",
+            "status": 404,
+            "binary_unchanged": true
+          },
+          {
+            "path": "/api/v1//update/update",
+            "status": 404,
+            "binary_unchanged": true
+          },
+          {
+            "path": "/api/v1/update//update",
+            "status": 404,
+            "binary_unchanged": true
+          }
+        ]
+      },
+      "duration_seconds": 0.787
+    },
+    {
+      "name": "create_models_channels_groups_apikey",
+      "status": "pass",
+      "evidence": {
+        "channels": 3,
+        "models": 3,
+        "groups": 3,
+        "api_key_id": 1,
+        "upstreams": "loopback mock only"
+      },
+      "duration_seconds": 0.126
+    },
+    {
+      "name": "relay_chat_to_chat_json",
+      "status": "pass",
+      "evidence": {
+        "client_protocol": "chat",
+        "upstream_protocol": "chat",
+        "stream": false,
+        "status": 200,
+        "sse_frames": 0,
+        "mock_calls": 1,
+        "response_bytes": 335
+      },
+      "duration_seconds": 0.017
+    },
+    {
+      "name": "relay_chat_to_chat_sse",
+      "status": "pass",
+      "evidence": {
+        "client_protocol": "chat",
+        "upstream_protocol": "chat",
+        "stream": true,
+        "status": 200,
+        "sse_frames": 5,
+        "mock_calls": 1,
+        "response_bytes": 1017
+      },
+      "duration_seconds": 0.011
+    },
+    {
+      "name": "relay_responses_to_chat_json",
+      "status": "pass",
+      "evidence": {
+        "client_protocol": "responses",
+        "upstream_protocol": "chat",
+        "stream": false,
+        "status": 200,
+        "sse_frames": 0,
+        "mock_calls": 1,
+        "response_bytes": 451
+      },
+      "duration_seconds": 0.018
+    },
+    {
+      "name": "relay_responses_to_chat_sse",
+      "status": "pass",
+      "evidence": {
+        "client_protocol": "responses",
+        "upstream_protocol": "chat",
+        "stream": true,
+        "status": 200,
+        "sse_frames": 10,
+        "mock_calls": 1,
+        "response_bytes": 2584
+      },
+      "duration_seconds": 0.018
+    },
+    {
+      "name": "relay_messages_to_chat_json",
+      "status": "pass",
+      "evidence": {
+        "client_protocol": "messages",
+        "upstream_protocol": "chat",
+        "stream": false,
+        "status": 200,
+        "sse_frames": 0,
+        "mock_calls": 1,
+        "response_bytes": 349
+      },
+      "duration_seconds": 0.015
+    },
+    {
+      "name": "relay_messages_to_chat_sse",
+      "status": "pass",
+      "evidence": {
+        "client_protocol": "messages",
+        "upstream_protocol": "chat",
+        "stream": true,
+        "status": 200,
+        "sse_frames": 7,
+        "mock_calls": 1,
+        "response_bytes": 1099
+      },
+      "duration_seconds": 0.014
+    },
+    {
+      "name": "relay_chat_to_responses_json",
+      "status": "pass",
+      "evidence": {
+        "client_protocol": "chat",
+        "upstream_protocol": "responses",
+        "stream": false,
+        "status": 200,
+        "sse_frames": 0,
+        "mock_calls": 1,
+        "response_bytes": 336
+      },
+      "duration_seconds": 0.016
+    },
+    {
+      "name": "relay_chat_to_responses_sse",
+      "status": "pass",
+      "evidence": {
+        "client_protocol": "chat",
+        "upstream_protocol": "responses",
+        "stream": true,
+        "status": 200,
+        "sse_frames": 5,
+        "mock_calls": 1,
+        "response_bytes": 1252
+      },
+      "duration_seconds": 0.017
+    },
+    {
+      "name": "relay_responses_to_responses_json",
+      "status": "pass",
+      "evidence": {
+        "client_protocol": "responses",
+        "upstream_protocol": "responses",
+        "stream": false,
+        "status": 200,
+        "sse_frames": 0,
+        "mock_calls": 1,
+        "response_bytes": 440
+      },
+      "duration_seconds": 0.014
+    },
+    {
+      "name": "relay_responses_to_responses_sse",
+      "status": "pass",
+      "evidence": {
+        "client_protocol": "responses",
+        "upstream_protocol": "responses",
+        "stream": true,
+        "status": 200,
+        "sse_frames": 9,
+        "mock_calls": 1,
+        "response_bytes": 2274
+      },
+      "duration_seconds": 0.014
+    },
+    {
+      "name": "relay_messages_to_responses_json",
+      "status": "pass",
+      "evidence": {
+        "client_protocol": "messages",
+        "upstream_protocol": "responses",
+        "stream": false,
+        "status": 200,
+        "sse_frames": 0,
+        "mock_calls": 1,
+        "response_bytes": 350
+      },
+      "duration_seconds": 0.013
+    },
+    {
+      "name": "relay_messages_to_responses_sse",
+      "status": "pass",
+      "evidence": {
+        "client_protocol": "messages",
+        "upstream_protocol": "responses",
+        "stream": true,
+        "status": 200,
+        "sse_frames": 7,
+        "mock_calls": 1,
+        "response_bytes": 1100
+      },
+      "duration_seconds": 0.014
+    },
+    {
+      "name": "relay_chat_to_messages_json",
+      "status": "pass",
+      "evidence": {
+        "client_protocol": "chat",
+        "upstream_protocol": "messages",
+        "stream": false,
+        "status": 200,
+        "sse_frames": 0,
+        "mock_calls": 1,
+        "response_bytes": 325
+      },
+      "duration_seconds": 0.012
+    },
+    {
+      "name": "relay_chat_to_messages_sse",
+      "status": "pass",
+      "evidence": {
+        "client_protocol": "chat",
+        "upstream_protocol": "messages",
+        "stream": true,
+        "status": 200,
+        "sse_frames": 5,
+        "mock_calls": 1,
+        "response_bytes": 1482
+      },
+      "duration_seconds": 0.014
+    },
+    {
+      "name": "relay_responses_to_messages_json",
+      "status": "pass",
+      "evidence": {
+        "client_protocol": "responses",
+        "upstream_protocol": "messages",
+        "stream": false,
+        "status": 200,
+        "sse_frames": 0,
+        "mock_calls": 1,
+        "response_bytes": 441
+      },
+      "duration_seconds": 0.015
+    },
+    {
+      "name": "relay_responses_to_messages_sse",
+      "status": "pass",
+      "evidence": {
+        "client_protocol": "responses",
+        "upstream_protocol": "messages",
+        "stream": true,
+        "status": 200,
+        "sse_frames": 10,
+        "mock_calls": 1,
+        "response_bytes": 2908
+      },
+      "duration_seconds": 0.017
+    },
+    {
+      "name": "relay_messages_to_messages_json",
+      "status": "pass",
+      "evidence": {
+        "client_protocol": "messages",
+        "upstream_protocol": "messages",
+        "stream": false,
+        "status": 200,
+        "sse_frames": 0,
+        "mock_calls": 1,
+        "response_bytes": 348
+      },
+      "duration_seconds": 0.011
+    },
+    {
+      "name": "relay_messages_to_messages_sse",
+      "status": "pass",
+      "evidence": {
+        "client_protocol": "messages",
+        "upstream_protocol": "messages",
+        "stream": true,
+        "status": 200,
+        "sse_frames": 7,
+        "mock_calls": 1,
+        "response_bytes": 899
+      },
+      "duration_seconds": 0.012
+    },
+    {
+      "name": "request_token_and_channel_statistics",
+      "status": "pass",
+      "evidence": {
+        "total": {
+          "ID": 1,
+          "input_token": 216,
+          "cached_token": 0,
+          "cache_write_token": 0,
+          "output_token": 72,
+          "input_cost": 2.1599999999999996e-05,
+          "output_cost": 1.4400000000000008e-05,
+          "wait_time": 160,
+          "request_success": 18,
+          "request_failed": 0
+        },
+        "group_count": 3,
+        "channel_count": 3,
+        "api_key_success": 18
+      },
+      "duration_seconds": 0.021
+    },
+    {
+      "name": "sigterm_initial_shutdown",
+      "status": "pass",
+      "evidence": {
+        "exit_code": 0,
+        "signal": "SIGTERM",
+        "binary_unchanged": true
+      },
+      "duration_seconds": 0.287
+    },
+    {
+      "name": "restart_healthz",
+      "status": "pass",
+      "evidence": {
+        "status": 200,
+        "version": "v0.13.17.1-magisk.1"
+      },
+      "duration_seconds": 0.214
+    },
+    {
+      "name": "initial_password_survives_restart",
+      "status": "pass",
+      "evidence": {
+        "status": 200
+      },
+      "duration_seconds": 0.312
+    },
+    {
+      "name": "database_configuration_and_stats_survive_restart",
+      "status": "pass",
+      "evidence": {
+        "groups": 3,
+        "channels": 3,
+        "api_key_persisted": true,
+        "model_prices_persisted": true,
+        "config_unchanged": true,
+        "statistics": {
+          "ID": 1,
+          "input_token": 216,
+          "cached_token": 0,
+          "cache_write_token": 0,
+          "output_token": 72,
+          "input_cost": 2.1599999999999996e-05,
+          "output_cost": 1.4400000000000008e-05,
+          "wait_time": 160,
+          "request_success": 18,
+          "request_failed": 0
+        }
+      },
+      "duration_seconds": 0.039
+    },
+    {
+      "name": "password_change_old_password_rejected",
+      "status": "pass",
+      "evidence": {
+        "new_password_accepted": true,
+        "old_password_rejected": true
+      },
+      "duration_seconds": 0.992
+    },
+    {
+      "name": "sigterm_after_password_change",
+      "status": "pass",
+      "evidence": {
+        "exit_code": 0,
+        "signal": "SIGTERM",
+        "binary_unchanged": true
+      },
+      "duration_seconds": 0.215
+    },
+    {
+      "name": "password_restart_healthz",
+      "status": "pass",
+      "evidence": {
+        "status": 200,
+        "version": "v0.13.17.1-magisk.1"
+      },
+      "duration_seconds": 0.214
+    },
+    {
+      "name": "old_password_rejected_after_restart",
+      "status": "pass",
+      "evidence": {
+        "status": 401
+      },
+      "duration_seconds": 0.236
+    },
+    {
+      "name": "changed_password_survives_restart",
+      "status": "pass",
+      "evidence": {
+        "status": 200
+      },
+      "duration_seconds": 0.166
+    },
+    {
+      "name": "database_stats_survive_password_restart",
+      "status": "pass",
+      "evidence": {
+        "groups": 3,
+        "channels": 3,
+        "api_key_persisted": true,
+        "model_prices_persisted": true,
+        "config_unchanged": true,
+        "statistics": {
+          "ID": 1,
+          "input_token": 216,
+          "cached_token": 0,
+          "cache_write_token": 0,
+          "output_token": 72,
+          "input_cost": 2.1599999999999996e-05,
+          "output_cost": 1.4400000000000008e-05,
+          "wait_time": 160,
+          "request_success": 18,
+          "request_failed": 0
+        }
+      },
+      "duration_seconds": 0.028
+    },
+    {
+      "name": "relay_after_password_restart",
+      "status": "pass",
+      "evidence": {
+        "client_protocol": "chat",
+        "upstream_protocol": "chat",
+        "stream": false,
+        "status": 200,
+        "sse_frames": 0,
+        "mock_calls": 1,
+        "response_bytes": 335
+      },
+      "duration_seconds": 0.013
+    },
+    {
+      "name": "sigterm_final_shutdown",
+      "status": "pass",
+      "evidence": {
+        "exit_code": 0,
+        "signal": "SIGTERM",
+        "binary_unchanged": true
+      },
+      "duration_seconds": 0.117
+    },
+    {
+      "name": "startup_fails_malformed_config",
+      "status": "pass",
+      "evidence": {
+        "exit_code": 1,
+        "false_success": false
+      },
+      "duration_seconds": 0.07
+    },
+    {
+      "name": "startup_fails_invalid_database",
+      "status": "pass",
+      "evidence": {
+        "exit_code": 1,
+        "false_success": false
+      },
+      "duration_seconds": 0.069
+    },
+    {
+      "name": "startup_fails_port_conflict",
+      "status": "pass",
+      "evidence": {
+        "exit_code": 1,
+        "false_success": false
+      },
+      "duration_seconds": 0.321
+    },
+    {
+      "name": "startup_fails_bad_password_permissions",
+      "status": "pass",
+      "evidence": {
+        "exit_code": 1,
+        "false_success": false
+      },
+      "duration_seconds": 0.223
+    },
+    {
+      "name": "startup_fails_missing_password_file",
+      "status": "pass",
+      "evidence": {
+        "exit_code": 1,
+        "false_success": false
+      },
+      "duration_seconds": 0.221
+    },
+    {
+      "name": "binary_hash_unchanged",
+      "status": "pass",
+      "evidence": {
+        "sha256": "e937ab7946d24bff6f9eeb53fcf47db2335f1d5a495d374e8323a04e2bb8e880"
+      },
+      "duration_seconds": 0.218
+    },
+    {
+      "name": "safe_cleanup",
+      "status": "pass",
+      "evidence": {
+        "runtime_data_removed": true,
+        "all_processes_reaped": true
+      },
+      "duration_seconds": 0.257
+    }
+  ],
+  "mock_calls": [
+    {
+      "protocol": "chat",
+      "stream": true,
+      "status": 200,
+      "model": "upstream-chat",
+      "error": ""
+    },
+    {
+      "protocol": "chat",
+      "stream": true,
+      "status": 200,
+      "model": "upstream-chat",
+      "error": ""
+    },
+    {
+      "protocol": "chat",
+      "stream": true,
+      "status": 200,
+      "model": "upstream-chat",
+      "error": ""
+    },
+    {
+      "protocol": "chat",
+      "stream": true,
+      "status": 200,
+      "model": "upstream-chat",
+      "error": ""
+    },
+    {
+      "protocol": "chat",
+      "stream": true,
+      "status": 200,
+      "model": "upstream-chat",
+      "error": ""
+    },
+    {
+      "protocol": "chat",
+      "stream": true,
+      "status": 200,
+      "model": "upstream-chat",
+      "error": ""
+    },
+    {
+      "protocol": "responses",
+      "stream": true,
+      "status": 200,
+      "model": "upstream-responses",
+      "error": ""
+    },
+    {
+      "protocol": "responses",
+      "stream": true,
+      "status": 200,
+      "model": "upstream-responses",
+      "error": ""
+    },
+    {
+      "protocol": "responses",
+      "stream": true,
+      "status": 200,
+      "model": "upstream-responses",
+      "error": ""
+    },
+    {
+      "protocol": "responses",
+      "stream": true,
+      "status": 200,
+      "model": "upstream-responses",
+      "error": ""
+    },
+    {
+      "protocol": "responses",
+      "stream": true,
+      "status": 200,
+      "model": "upstream-responses",
+      "error": ""
+    },
+    {
+      "protocol": "responses",
+      "stream": true,
+      "status": 200,
+      "model": "upstream-responses",
+      "error": ""
+    },
+    {
+      "protocol": "messages",
+      "stream": true,
+      "status": 200,
+      "model": "upstream-messages",
+      "error": ""
+    },
+    {
+      "protocol": "messages",
+      "stream": true,
+      "status": 200,
+      "model": "upstream-messages",
+      "error": ""
+    },
+    {
+      "protocol": "messages",
+      "stream": true,
+      "status": 200,
+      "model": "upstream-messages",
+      "error": ""
+    },
+    {
+      "protocol": "messages",
+      "stream": true,
+      "status": 200,
+      "model": "upstream-messages",
+      "error": ""
+    },
+    {
+      "protocol": "messages",
+      "stream": true,
+      "status": 200,
+      "model": "upstream-messages",
+      "error": ""
+    },
+    {
+      "protocol": "messages",
+      "stream": true,
+      "status": 200,
+      "model": "upstream-messages",
+      "error": ""
+    },
+    {
+      "protocol": "chat",
+      "stream": true,
+      "status": 200,
+      "model": "upstream-chat",
+      "error": ""
+    }
+  ],
+  "limitations": [
+    "No real upstream API use",
+    "No physical Android/Magisk installation executed"
+  ]
+}

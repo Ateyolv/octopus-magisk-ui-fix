@@ -122,14 +122,14 @@ export function SettingSystem() {
     };
 
     return (
-        <div className="rounded-3xl border border-border bg-card p-6 space-y-5">
+        <div className="space-y-5 rounded-3xl border border-border bg-card p-4 sm:p-6">
             <h2 className="text-lg font-bold text-card-foreground flex items-center gap-2">
                 <Monitor className="h-5 w-5" />
                 {t('system')}
             </h2>
 
             {/* 代理地址 */}
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-col gap-2 xl:flex-row xl:items-center xl:justify-between xl:gap-4">
                 <div className="flex items-center gap-3">
                     <Globe className="h-5 w-5 text-muted-foreground" />
                     <span className="text-sm font-medium">{t('proxyUrl.label')}</span>
@@ -139,12 +139,12 @@ export function SettingSystem() {
                     onChange={(e) => setProxyUrl(e.target.value)}
                     onBlur={() => handleSave('proxy_url', proxyUrl, initialProxyUrl.current)}
                     placeholder={t('proxyUrl.placeholder')}
-                    className="w-48 rounded-xl"
+                    className="w-full xl:w-48 rounded-xl"
                 />
             </div>
 
             {/* 统计保存周期 */}
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-col gap-2 xl:flex-row xl:items-center xl:justify-between xl:gap-4">
                 <div className="flex items-center gap-3">
                     <Clock className="h-5 w-5 text-muted-foreground" />
                     <span className="text-sm font-medium">{t('statsSaveInterval.label')}</span>
@@ -155,12 +155,12 @@ export function SettingSystem() {
                     onChange={(e) => setStatsSaveInterval(e.target.value)}
                     onBlur={() => handleSave('stats_save_interval', statsSaveInterval, initialStatsSaveInterval.current)}
                     placeholder={t('statsSaveInterval.placeholder')}
-                    className="w-48 rounded-xl"
+                    className="w-full xl:w-48 rounded-xl"
                 />
             </div>
 
             {/* 全局模型过滤 */}
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-col gap-2 xl:flex-row xl:items-center xl:justify-between xl:gap-4">
                 <div className="flex items-center gap-3">
                     <Filter className="h-5 w-5 text-muted-foreground" />
                     <span className="text-sm font-medium">{t('modelFilter.label')}</span>
@@ -178,12 +178,12 @@ export function SettingSystem() {
                     onChange={(e) => setModelFilter(e.target.value)}
                     onBlur={() => handleSave('model_filter', modelFilter, initialModelFilter.current)}
                     placeholder={t('modelFilter.placeholder')}
-                    className="w-48 rounded-xl"
+                    className="w-full xl:w-48 rounded-xl"
                 />
             </div>
 
             {/* CORS 跨域白名单 */}
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-col gap-2 xl:flex-row xl:items-center xl:justify-between xl:gap-4">
                 <div className="flex items-center gap-3">
                     <Shield className="h-5 w-5 text-muted-foreground" />
                     <span className="text-sm font-medium">{t('corsAllowOrigins.label')}</span>
@@ -202,7 +202,7 @@ export function SettingSystem() {
                     <PopoverTrigger asChild>
                         <button
                             type="button"
-                            className="border-input focus-visible:border-ring focus-visible:ring-ring/50 w-48 min-h-9 rounded-xl border bg-transparent px-3 py-2 text-left text-sm shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px]"
+                            className="border-input focus-visible:border-ring focus-visible:ring-ring/50 w-full xl:w-48 min-h-9 rounded-xl border bg-transparent px-3 py-2 text-left text-sm shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px]"
                         >
                             <span className={`block overflow-hidden text-ellipsis whitespace-nowrap ${corsAllowOriginsList.length === 0 ? 'text-muted-foreground' : ''}`}>
                                 {corsAllowOriginsDisplay}

@@ -172,8 +172,7 @@ html.dark,
     content: '';
     position: absolute;
     border-radius: 9999px;
-    filter: blur(40px);
-    opacity: 0.6;
+    opacity: 0.35;
     z-index: -1;
   }
 
@@ -191,5 +190,16 @@ html.dark,
     background: radial-gradient(circle at 60% 40%, oklch(0.82 0.03 200) 0%, transparent 70%);
     bottom: 10%;
     left: 5%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

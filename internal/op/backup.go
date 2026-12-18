@@ -262,6 +262,11 @@ func createUpsertSettings(tx *gorm.DB, rows []model.Setting) (int64, error) {
 	if len(rows) == 0 {
 		return 0, nil
 	}
+	for _, setting := range rows {
+		if err := setting.Validate(); err != nil {
+			return 0, fmt.Errorf("invalid setting %q: %w", setting.Key, err)
+		}
+	}
 	result := tx.Clauses(clause.OnConflict{
 		Columns:   []clause.Column{{Name: "key"}},
 		DoUpdates: clause.AssignmentColumns([]string{"value"}),

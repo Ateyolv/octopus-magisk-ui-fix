@@ -6,6 +6,11 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/bestruirui/octopus/internal/model"
+	"github.com/bestruirui/octopus/internal/op"
+	"github.com/gin-gonic/gin"
+	"github.com/looplj/axonhub/llm/httpclient"
+	"github.com/tidwall/sjson"
 	"io"
 	"mime"
 	"mime/multipart"
@@ -14,11 +19,6 @@ import (
 	"slices"
 	"strings"
 	"time"
-	"github.com/bestruirui/octopus/internal/model"
-	"github.com/bestruirui/octopus/internal/op"
-	"github.com/gin-gonic/gin"
-	"github.com/looplj/axonhub/llm/httpclient"
-	"github.com/tidwall/sjson"
 )
 
 // imageMaxAttempts 限定单个图片请求的最大上游尝试轮次。

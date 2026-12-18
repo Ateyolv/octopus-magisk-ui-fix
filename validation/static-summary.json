@@ -1,0 +1,26 @@
+{
+  "go_tests": {
+    "pass": 401
+  },
+  "go_packages_passed": 8,
+  "android_elf": {
+    "machine": "AArch64",
+    "type": "PIE",
+    "loader": "/system/bin/linker64",
+    "load_alignments": [
+      16384,
+      16384,
+      16384,
+      16384
+    ],
+    "needed": [
+      "libc.so",
+      "libdl.so",
+      "liblog.so"
+    ],
+    "bionic_dns_symbols": true,
+    "sha256": "6d276ae723ac6f1f6e91bcd5ddf56134f0ce60e6b9b77663cd47842b34a41ac1",
+    "bytes": 53504264
+  },
+  "frontend_managed_update_notice": true
+}

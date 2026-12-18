@@ -1,4 +1,4 @@
-import { Fragment, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslations } from 'use-intl';
 import dayjs from 'dayjs';
@@ -10,14 +10,13 @@ interface ActivityDay {
     formatted: StatsDailyFormatted | null; // 当日统计, 无数据为 null。
 }
 
-// Activity 以一年的日历热力图展示每日请求量, 悬浮某天时显示当日统计。
+// Activity 以一年的日历热力图展示每日请求量, 悬停或点按某天时显示当日统计。
 export function Activity() {
     const { data: stats, maxRequestCount } = useStatsDaily();
     const t = useTranslations('home.activity');
-    const scrollRef = useRef<HTMLDivElement>(null); // 横向滚动容器, 用于贴右和判断两端。
-    // 悬浮提示的内容与位置; 关闭时先转为不可见再移除, 以走完淡出过渡。
+    const scrollRef = useRef<HTMLDivElement>(null); // 横向滚动容器, 用于贴右。
+    // 悬浮提示的内容与位置; 触屏点按后保留, 再滚动或离开网格时关闭。
     const [tooltip, setTooltip] = useState<ActivityDay & { x: number; y: number; visible: boolean } | null>(null);
-    const [edges, setEdges] = useState({ atStart: true, atEnd: true }); // 横向滚动是否已抵达两端。
 
     // 自本周向前推 53 周的周日起逐日铺满 54 列; 今天之后的日期为 null, 只占位不渲染格子。
     // 378 次 dayjs 运算加建表, 只应随统计数据变化重算。
@@ -35,18 +34,7 @@ export function Activity() {
         });
     }, [stats]);
 
-    // 记录横向滚动是否已抵达两端, 供遮罩判断淡化哪一侧。
-    const checkScroll = () => {
-        const node = scrollRef.current;
-        if (!node) return;
-        setEdges({
-            atStart: node.scrollLeft <= 1,
-            atEnd: Math.abs(node.scrollWidth - node.clientWidth - node.scrollLeft) <= 1,
-        });
-    };
-
     // 默认停在最右侧, 露出最近的日期; 窗口尺寸变化后重新贴右。
-    // 赋值 scrollLeft 会触发 scroll 事件, 边缘状态由 onScroll 更新, 此处无需重复计算。
     useLayoutEffect(() => {
         const scrollToRight = () => {
             if (!scrollRef.current) return;
@@ -57,24 +45,27 @@ export function Activity() {
         return () => window.removeEventListener('resize', scrollToRight);
     }, [days]);
 
-    // 网格与悬浮状态无关: 悬浮会重渲染本组件, 但不应重建这 378 个节点。
-    // 格子也不各自挂监听, 由网格统一委托, data-index 即回查 days 的下标。
+    const showTooltipAt = useCallback((target: HTMLElement) => {
+        const index = target.dataset.index;
+        const day = index === undefined ? null : days[Number(index)];
+        if (!day) return;
+        const rect = target.getBoundingClientRect();
+        setTooltip({ ...day, x: rect.left + rect.width / 2, y: rect.top, visible: true });
+    }, [days]);
+
+    // 网格重用固定节点; 指针设备悬停、触屏点击都通过事件委托读取 data-index。
     const grid = useMemo(() => (
         <div
             className="grid gap-1"
             style={{
-                gridTemplateColumns: 'repeat(54, 0.875rem)',
-                gridTemplateRows: 'repeat(7, 0.875rem)',
+                gridTemplateColumns: 'repeat(54, 1rem)',
+                gridTemplateRows: 'repeat(7, 1rem)',
                 gridAutoFlow: 'column',
             }}
-            onMouseOver={(event) => {
-                const target = event.target as HTMLElement;
-                const index = target.dataset.index;
-                const day = index === undefined ? null : days[Number(index)];
-                if (!day) return;
-                const rect = target.getBoundingClientRect();
-                setTooltip({ ...day, x: rect.left + rect.width / 2, y: rect.top, visible: true });
+            onPointerOver={(event) => {
+                if (event.pointerType !== 'touch') showTooltipAt(event.target as HTMLElement);
             }}
+            onClick={(event) => showTooltipAt(event.target as HTMLElement)}
         >
             {days.map((day, index) => {
                 if (!day) return <div key={`future-${index}`} />;
@@ -87,7 +78,8 @@ export function Activity() {
                     <div
                         key={day.dateStr}
                         data-index={index}
-                        className="rounded-sm transition-all cursor-pointer hover:scale-150"
+                        aria-label={day.dateStr}
+                        className="cursor-pointer rounded-sm"
                         style={{
                             backgroundColor: level === 0 ? 'var(--muted)' : 'var(--primary)',
                             opacity: level === 0 ? 1 : level / 4,
@@ -96,31 +88,22 @@ export function Activity() {
                 );
             })}
         </div>
-    ), [days, maxRequestCount]);
-
-    // 遮罩只淡化仍可继续滚动的那一侧, 两端都到头则不淡化。
-    const maskImage = edges.atStart && edges.atEnd
-        ? 'none'
-        : `linear-gradient(to right, ${[
-            edges.atStart ? 'black 0' : 'transparent, rgba(0,0,0,0) 10px, black 40px',
-            edges.atEnd ? 'black 100%' : 'black calc(100% - 40px), rgba(0,0,0,0) calc(100% - 10px), transparent',
-        ].join(', ')})`;
+    ), [days, maxRequestCount, showTooltipAt]);
 
     return (
         <div className="rounded-3xl bg-card border-border border text-card-foreground">
             <div
                 ref={scrollRef}
-                onScroll={checkScroll}
+                onScroll={() => setTooltip(null)}
                 onMouseLeave={() => setTooltip((prev) => prev && { ...prev, visible: false })}
-                className="overflow-x-auto p-4"
-                style={{ maskImage, WebkitMaskImage: maskImage }}
+                className="overflow-x-auto overscroll-x-contain p-4"
             >
                 <div className="ml-auto w-fit">{grid}</div>
             </div>
 
             {tooltip && createPortal(
                 <div
-                    className={`fixed z-50 w-fit min-w-max text-sm bg-background text-foreground border rounded-3xl p-3 transition-opacity duration-500 pointer-events-none ${tooltip.visible ? 'opacity-100' : 'opacity-0'}`}
+                    className={`fixed z-50 w-fit min-w-max text-sm bg-background text-foreground border rounded-3xl p-3 transition-opacity duration-150 pointer-events-none ${tooltip.visible ? 'opacity-100' : 'opacity-0'}`}
                     style={{
                         left: tooltip.x,
                         top: tooltip.y,

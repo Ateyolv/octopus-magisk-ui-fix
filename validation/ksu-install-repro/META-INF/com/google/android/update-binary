@@ -1,0 +1,18 @@
+#!/system/bin/sh
+# Minimal Magisk module installer entrypoint. Requires an existing Magisk install.
+umask 022
+OUTFD="$2"
+ZIPFILE="$3"
+export OUTFD ZIPFILE
+ui_print() { printf '%s\n' "$1"; }
+if [ ! -f /data/adb/magisk/util_functions.sh ]; then
+  ui_print "! Install this ZIP through the Magisk app on a rooted device."
+  exit 1
+fi
+. /data/adb/magisk/util_functions.sh
+if [ "${MAGISK_VER_CODE:-0}" -lt 20400 ]; then
+  ui_print "! Magisk 20.4 or newer is required."
+  exit 1
+fi
+install_module
+exit 0

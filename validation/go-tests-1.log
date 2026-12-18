@@ -1,0 +1,281 @@
+{"ImportPath":"github.com/spf13/viper/internal/features","Action":"build-output","Output":"github.com/spf13/viper/internal/features: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/spf13/viper/internal/features","Action":"build-fail"}
+{"ImportPath":"github.com/dlclark/regexp2/syntax","Action":"build-output","Output":"github.com/dlclark/regexp2/syntax: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/dlclark/regexp2/syntax","Action":"build-fail"}
+{"ImportPath":"golang.org/x/crypto/blowfish","Action":"build-output","Output":"golang.org/x/crypto/blowfish: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"golang.org/x/crypto/blowfish","Action":"build-fail"}
+{"ImportPath":"hash/adler32","Action":"build-output","Output":"hash/adler32: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"hash/adler32","Action":"build-fail"}
+{"ImportPath":"github.com/klauspost/compress","Action":"build-output","Output":"github.com/klauspost/compress: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/klauspost/compress","Action":"build-fail"}
+{"ImportPath":"github.com/klauspost/compress/fse","Action":"build-output","Output":"github.com/klauspost/compress/fse: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/klauspost/compress/fse","Action":"build-fail"}
+{"ImportPath":"github.com/klauspost/compress/internal/le","Action":"build-output","Output":"github.com/klauspost/compress/internal/le: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/klauspost/compress/internal/le","Action":"build-fail"}
+{"ImportPath":"github.com/klauspost/compress/internal/snapref","Action":"build-output","Output":"github.com/klauspost/compress/internal/snapref: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/klauspost/compress/internal/snapref","Action":"build-fail"}
+{"ImportPath":"github.com/klauspost/compress/zstd/internal/xxhash","Action":"build-output","Output":"github.com/klauspost/compress/zstd/internal/xxhash: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/asm: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/klauspost/compress/zstd/internal/xxhash","Action":"build-fail"}
+{"ImportPath":"github.com/looplj/axonhub/llm/streams","Action":"build-output","Output":"github.com/looplj/axonhub/llm/streams: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/looplj/axonhub/llm/streams","Action":"build-fail"}
+{"ImportPath":"github.com/samber/lo/internal/constraints","Action":"build-output","Output":"github.com/samber/lo/internal/constraints: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/samber/lo/internal/constraints","Action":"build-fail"}
+{"ImportPath":"github.com/samber/lo/internal/xrand","Action":"build-output","Output":"github.com/samber/lo/internal/xrand: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/samber/lo/internal/xrand","Action":"build-fail"}
+{"ImportPath":"github.com/samber/lo/internal/xtime","Action":"build-output","Output":"github.com/samber/lo/internal/xtime: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/samber/lo/internal/xtime","Action":"build-fail"}
+{"ImportPath":"golang.org/x/text/internal/tag","Action":"build-output","Output":"golang.org/x/text/internal/tag: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"golang.org/x/text/internal/tag","Action":"build-fail"}
+{"ImportPath":"github.com/tmaxmax/go-sse/internal/parser","Action":"build-output","Output":"github.com/tmaxmax/go-sse/internal/parser: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/tmaxmax/go-sse/internal/parser","Action":"build-fail"}
+{"ImportPath":"github.com/jinzhu/now","Action":"build-output","Output":"github.com/jinzhu/now: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/jinzhu/now","Action":"build-fail"}
+{"ImportPath":"go/token","Action":"build-output","Output":"go/token: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"go/token","Action":"build-fail"}
+{"ImportPath":"gorm.io/gorm/utils","Action":"build-output","Output":"gorm.io/gorm/utils: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"gorm.io/gorm/utils","Action":"build-fail"}
+{"ImportPath":"gorm.io/gorm/internal/lru","Action":"build-output","Output":"gorm.io/gorm/internal/lru: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"gorm.io/gorm/internal/lru","Action":"build-fail"}
+{"ImportPath":"encoding/gob","Action":"build-output","Output":"encoding/gob: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"encoding/gob","Action":"build-fail"}
+{"ImportPath":"github.com/jinzhu/inflection","Action":"build-output","Output":"github.com/jinzhu/inflection: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/jinzhu/inflection","Action":"build-fail"}
+{"ImportPath":"hash/maphash","Action":"build-output","Output":"hash/maphash: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"hash/maphash","Action":"build-fail"}
+{"ImportPath":"github.com/dustin/go-humanize","Action":"build-output","Output":"github.com/dustin/go-humanize: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/dustin/go-humanize","Action":"build-fail"}
+{"ImportPath":"github.com/google/uuid","Action":"build-output","Output":"github.com/google/uuid: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/google/uuid","Action":"build-fail"}
+{"ImportPath":"filippo.io/edwards25519/field","Action":"build-output","Output":"filippo.io/edwards25519/field: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"filippo.io/edwards25519/field","Action":"build-fail"}
+{"ImportPath":"github.com/jackc/pgx/v5/internal/pgio","Action":"build-output","Output":"github.com/jackc/pgx/v5/internal/pgio: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/jackc/pgx/v5/internal/pgio","Action":"build-fail"}
+{"ImportPath":"github.com/jackc/pgx/v5/internal/pgdatetime","Action":"build-output","Output":"github.com/jackc/pgx/v5/internal/pgdatetime: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/jackc/pgx/v5/internal/pgdatetime","Action":"build-fail"}
+{"ImportPath":"crypto/internal/fips140/pbkdf2","Action":"build-output","Output":"crypto/internal/fips140/pbkdf2: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"crypto/internal/fips140/pbkdf2","Action":"build-fail"}
+{"ImportPath":"github.com/jackc/pgpassfile","Action":"build-output","Output":"github.com/jackc/pgpassfile: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/jackc/pgpassfile","Action":"build-fail"}
+{"ImportPath":"github.com/jackc/pgservicefile","Action":"build-output","Output":"github.com/jackc/pgservicefile: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/jackc/pgservicefile","Action":"build-fail"}
+{"ImportPath":"github.com/jackc/pgx/v5/internal/iobufpool","Action":"build-output","Output":"github.com/jackc/pgx/v5/internal/iobufpool: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/jackc/pgx/v5/internal/iobufpool","Action":"build-fail"}
+{"ImportPath":"github.com/jackc/pgx/v5/pgconn/ctxwatch","Action":"build-output","Output":"github.com/jackc/pgx/v5/pgconn/ctxwatch: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/jackc/pgx/v5/pgconn/ctxwatch","Action":"build-fail"}
+{"ImportPath":"encoding/xml","Action":"build-output","Output":"encoding/xml: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"encoding/xml","Action":"build-fail"}
+{"ImportPath":"golang.org/x/text/unicode/bidi","Action":"build-output","Output":"golang.org/x/text/unicode/bidi: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"golang.org/x/text/unicode/bidi","Action":"build-fail"}
+{"ImportPath":"golang.org/x/text/width","Action":"build-output","Output":"golang.org/x/text/width: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"golang.org/x/text/width","Action":"build-fail"}
+{"ImportPath":"github.com/jackc/puddle/v2/internal/genstack","Action":"build-output","Output":"github.com/jackc/puddle/v2/internal/genstack: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/jackc/puddle/v2/internal/genstack","Action":"build-fail"}
+{"ImportPath":"golang.org/x/sync/semaphore","Action":"build-output","Output":"golang.org/x/sync/semaphore: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"golang.org/x/sync/semaphore","Action":"build-fail"}
+{"ImportPath":"github.com/cespare/xxhash/v2","Action":"build-output","Output":"github.com/cespare/xxhash/v2: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/asm: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/cespare/xxhash/v2","Action":"build-fail"}
+{"ImportPath":"golang.org/x/net/internal/socks","Action":"build-output","Output":"golang.org/x/net/internal/socks: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"golang.org/x/net/internal/socks","Action":"build-fail"}
+{"ImportPath":"github.com/gin-contrib/sse","Action":"build-output","Output":"github.com/gin-contrib/sse: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/gin-contrib/sse","Action":"build-fail"}
+{"ImportPath":"github.com/modern-go/concurrent","Action":"build-output","Output":"github.com/modern-go/concurrent: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/modern-go/concurrent","Action":"build-fail"}
+{"ImportPath":"github.com/modern-go/reflect2","Action":"build-output","Output":"github.com/modern-go/reflect2: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/asm: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/modern-go/reflect2","Action":"build-fail"}
+{"ImportPath":"github.com/gin-gonic/gin/internal/bytesconv","Action":"build-output","Output":"github.com/gin-gonic/gin/internal/bytesconv: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/gin-gonic/gin/internal/bytesconv","Action":"build-fail"}
+{"ImportPath":"github.com/gabriel-vasile/mimetype/internal/scan","Action":"build-output","Output":"github.com/gabriel-vasile/mimetype/internal/scan: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/gabriel-vasile/mimetype/internal/scan","Action":"build-fail"}
+{"ImportPath":"debug/dwarf","Action":"build-output","Output":"debug/dwarf: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"debug/dwarf","Action":"build-fail"}
+{"ImportPath":"github.com/gabriel-vasile/mimetype/internal/json","Action":"build-output","Output":"github.com/gabriel-vasile/mimetype/internal/json: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/gabriel-vasile/mimetype/internal/json","Action":"build-fail"}
+{"ImportPath":"github.com/gabriel-vasile/mimetype/internal/mp3","Action":"build-output","Output":"github.com/gabriel-vasile/mimetype/internal/mp3: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/gabriel-vasile/mimetype/internal/mp3","Action":"build-fail"}
+{"ImportPath":"github.com/go-playground/locales/currency","Action":"build-output","Output":"github.com/go-playground/locales/currency: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/go-playground/locales/currency","Action":"build-fail"}
+{"ImportPath":"github.com/leodido/go-urn/scim/schema","Action":"build-output","Output":"github.com/leodido/go-urn/scim/schema: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/leodido/go-urn/scim/schema","Action":"build-fail"}
+{"ImportPath":"golang.org/x/sys/cpu","Action":"build-output","Output":"golang.org/x/sys/cpu: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/asm: open /dev/null: no such file or directory\n"}
+{"ImportPath":"golang.org/x/sys/cpu","Action":"build-fail"}
+{"ImportPath":"net/mail","Action":"build-output","Output":"net/mail: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"net/mail","Action":"build-fail"}
+{"ImportPath":"github.com/goccy/go-yaml/token","Action":"build-output","Output":"github.com/goccy/go-yaml/token: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/goccy/go-yaml/token","Action":"build-fail"}
+{"ImportPath":"encoding/base32","Action":"build-output","Output":"encoding/base32: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"encoding/base32","Action":"build-fail"}
+{"ImportPath":"go.mongodb.org/mongo-driver/v2/internal/decimal128","Action":"build-output","Output":"go.mongodb.org/mongo-driver/v2/internal/decimal128: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"go.mongodb.org/mongo-driver/v2/internal/decimal128","Action":"build-fail"}
+{"ImportPath":"go.mongodb.org/mongo-driver/v2/internal/binaryutil","Action":"build-output","Output":"go.mongodb.org/mongo-driver/v2/internal/binaryutil: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"go.mongodb.org/mongo-driver/v2/internal/binaryutil","Action":"build-fail"}
+{"ImportPath":"go.mongodb.org/mongo-driver/v2/internal/bsoncoreutil","Action":"build-output","Output":"go.mongodb.org/mongo-driver/v2/internal/bsoncoreutil: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"go.mongodb.org/mongo-driver/v2/internal/bsoncoreutil","Action":"build-fail"}
+{"ImportPath":"hash/fnv","Action":"build-output","Output":"hash/fnv: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"hash/fnv","Action":"build-fail"}
+{"ImportPath":"google.golang.org/protobuf/internal/pragma","Action":"build-output","Output":"google.golang.org/protobuf/internal/pragma: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"google.golang.org/protobuf/internal/pragma","Action":"build-fail"}
+{"ImportPath":"google.golang.org/protobuf/internal/flags","Action":"build-output","Output":"google.golang.org/protobuf/internal/flags: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"google.golang.org/protobuf/internal/flags","Action":"build-fail"}
+{"ImportPath":"github.com/gin-gonic/gin/internal/fs","Action":"build-output","Output":"github.com/gin-gonic/gin/internal/fs: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/gin-gonic/gin/internal/fs","Action":"build-fail"}
+{"ImportPath":"golang.org/x/net/http2/hpack","Action":"build-output","Output":"golang.org/x/net/http2/hpack: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"golang.org/x/net/http2/hpack","Action":"build-fail"}
+{"ImportPath":"github.com/quic-go/quic-go/internal/monotime","Action":"build-output","Output":"github.com/quic-go/quic-go/internal/monotime: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/quic-go/quic-go/internal/monotime","Action":"build-fail"}
+{"ImportPath":"github.com/quic-go/quic-go/quicvarint","Action":"build-output","Output":"github.com/quic-go/quic-go/quicvarint: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/quic-go/quic-go/quicvarint","Action":"build-fail"}
+{"ImportPath":"github.com/quic-go/quic-go/qlogwriter/jsontext","Action":"build-output","Output":"github.com/quic-go/quic-go/qlogwriter/jsontext: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/quic-go/quic-go/qlogwriter/jsontext","Action":"build-fail"}
+{"ImportPath":"golang.org/x/crypto/internal/alias","Action":"build-output","Output":"golang.org/x/crypto/internal/alias: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"golang.org/x/crypto/internal/alias","Action":"build-fail"}
+{"ImportPath":"golang.org/x/crypto/internal/poly1305","Action":"build-output","Output":"golang.org/x/crypto/internal/poly1305: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"golang.org/x/crypto/internal/poly1305","Action":"build-fail"}
+{"ImportPath":"github.com/quic-go/quic-go/internal/utils/linkedlist","Action":"build-output","Output":"github.com/quic-go/quic-go/internal/utils/linkedlist: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/quic-go/quic-go/internal/utils/linkedlist","Action":"build-fail"}
+{"ImportPath":"github.com/quic-go/quic-go/internal/utils/minheap","Action":"build-output","Output":"github.com/quic-go/quic-go/internal/utils/minheap: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/quic-go/quic-go/internal/utils/minheap","Action":"build-fail"}
+{"ImportPath":"github.com/quic-go/quic-go/internal/utils/ringbuffer","Action":"build-output","Output":"github.com/quic-go/quic-go/internal/utils/ringbuffer: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/quic-go/quic-go/internal/utils/ringbuffer","Action":"build-fail"}
+{"ImportPath":"golang.org/x/net/bpf","Action":"build-output","Output":"golang.org/x/net/bpf: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"golang.org/x/net/bpf","Action":"build-fail"}
+{"ImportPath":"golang.org/x/net/internal/iana","Action":"build-output","Output":"golang.org/x/net/internal/iana: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"golang.org/x/net/internal/iana","Action":"build-fail"}
+{"ImportPath":"golang.org/x/net/internal/socket","Action":"build-output","Output":"golang.org/x/net/internal/socket: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"golang.org/x/net/internal/socket","Action":"build-fail"}
+{"ImportPath":"golang.org/x/net/internal/httpsfv","Action":"build-output","Output":"golang.org/x/net/internal/httpsfv: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"golang.org/x/net/internal/httpsfv","Action":"build-fail"}
+{"ImportPath":"net/http/httputil","Action":"build-output","Output":"net/http/httputil: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"net/http/httputil","Action":"build-fail"}
+{"ImportPath":"github.com/looplj/axonhub/llm/auth","Action":"build-output","Output":"github.com/looplj/axonhub/llm/auth: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/looplj/axonhub/llm/auth","Action":"build-fail"}
+{"ImportPath":"github.com/stretchr/objx","Action":"build-output","Output":"github.com/stretchr/objx: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/stretchr/objx","Action":"build-fail"}
+{"ImportPath":"github.com/stretchr/testify/assert/yaml","Action":"build-output","Output":"github.com/stretchr/testify/assert/yaml: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/stretchr/testify/assert/yaml","Action":"build-fail"}
+{"ImportPath":"github.com/stretchr/testify/internal/difflib","Action":"build-output","Output":"github.com/stretchr/testify/internal/difflib: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/stretchr/testify/internal/difflib","Action":"build-fail"}
+{"ImportPath":"github.com/stretchr/testify/internal/spew","Action":"build-output","Output":"github.com/stretchr/testify/internal/spew: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/stretchr/testify/internal/spew","Action":"build-fail"}
+{"ImportPath":"net/http/internal/testcert","Action":"build-output","Output":"net/http/internal/testcert: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"net/http/internal/testcert","Action":"build-fail"}
+{"ImportPath":"embed","Action":"build-output","Output":"embed: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"embed","Action":"build-fail"}
+{"ImportPath":"github.com/kaptinlin/jsonrepair","Action":"build-output","Output":"github.com/kaptinlin/jsonrepair: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/kaptinlin/jsonrepair","Action":"build-fail"}
+{"ImportPath":"github.com/aws/smithy-go/logging","Action":"build-output","Output":"github.com/aws/smithy-go/logging: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/aws/smithy-go/logging","Action":"build-fail"}
+{"ImportPath":"github.com/aws/smithy-go/document","Action":"build-output","Output":"github.com/aws/smithy-go/document: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/aws/smithy-go/document","Action":"build-fail"}
+{"ImportPath":"github.com/aws/smithy-go/sync","Action":"build-output","Output":"github.com/aws/smithy-go/sync: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/aws/smithy-go/sync","Action":"build-fail"}
+{"ImportPath":"github.com/aws/smithy-go/time","Action":"build-output","Output":"github.com/aws/smithy-go/time: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/aws/smithy-go/time","Action":"build-fail"}
+{"ImportPath":"github.com/aws/smithy-go/transport/http/internal/io","Action":"build-output","Output":"github.com/aws/smithy-go/transport/http/internal/io: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/aws/smithy-go/transport/http/internal/io","Action":"build-fail"}
+{"ImportPath":"github.com/tidwall/match","Action":"build-output","Output":"github.com/tidwall/match: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/tidwall/match","Action":"build-fail"}
+{"ImportPath":"github.com/tidwall/pretty","Action":"build-output","Output":"github.com/tidwall/pretty: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/tidwall/pretty","Action":"build-fail"}
+{"ImportPath":"github.com/looplj/axonhub/llm/internal/pkg/xurl","Action":"build-output","Output":"github.com/looplj/axonhub/llm/internal/pkg/xurl: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/looplj/axonhub/llm/internal/pkg/xurl","Action":"build-fail"}
+{"ImportPath":"cloud.google.com/go/compute/metadata","Action":"build-output","Output":"cloud.google.com/go/compute/metadata: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"cloud.google.com/go/compute/metadata","Action":"build-fail"}
+{"ImportPath":"golang.org/x/oauth2/internal","Action":"build-output","Output":"golang.org/x/oauth2/internal: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"golang.org/x/oauth2/internal","Action":"build-fail"}
+{"ImportPath":"golang.org/x/oauth2/jws","Action":"build-output","Output":"golang.org/x/oauth2/jws: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"golang.org/x/oauth2/jws","Action":"build-fail"}
+{"ImportPath":"cloud.google.com/go/auth/internal/jwt","Action":"build-output","Output":"cloud.google.com/go/auth/internal/jwt: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"cloud.google.com/go/auth/internal/jwt","Action":"build-fail"}
+{"ImportPath":"github.com/googleapis/gax-go/v2/internallog/internal","Action":"build-output","Output":"github.com/googleapis/gax-go/v2/internallog/internal: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/googleapis/gax-go/v2/internallog/internal","Action":"build-fail"}
+{"ImportPath":"cloud.google.com/go/auth/internal/retry","Action":"build-output","Output":"cloud.google.com/go/auth/internal/retry: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"cloud.google.com/go/auth/internal/retry","Action":"build-fail"}
+{"ImportPath":"cloud.google.com/go/auth/internal/credsfile","Action":"build-output","Output":"cloud.google.com/go/auth/internal/credsfile: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"cloud.google.com/go/auth/internal/credsfile","Action":"build-fail"}
+{"ImportPath":"github.com/googleapis/enterprise-certificate-proxy/client/util","Action":"build-output","Output":"github.com/googleapis/enterprise-certificate-proxy/client/util: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/googleapis/enterprise-certificate-proxy/client/util","Action":"build-fail"}
+{"ImportPath":"google.golang.org/grpc/attributes","Action":"build-output","Output":"google.golang.org/grpc/attributes: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"google.golang.org/grpc/attributes","Action":"build-fail"}
+{"ImportPath":"google.golang.org/grpc/grpclog/internal","Action":"build-output","Output":"google.golang.org/grpc/grpclog/internal: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"google.golang.org/grpc/grpclog/internal","Action":"build-fail"}
+{"ImportPath":"google.golang.org/grpc/internal/envconfig","Action":"build-output","Output":"google.golang.org/grpc/internal/envconfig: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"google.golang.org/grpc/internal/envconfig","Action":"build-fail"}
+{"ImportPath":"google.golang.org/protobuf/internal/set","Action":"build-output","Output":"google.golang.org/protobuf/internal/set: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"google.golang.org/protobuf/internal/set","Action":"build-fail"}
+{"ImportPath":"google.golang.org/protobuf/internal/version","Action":"build-output","Output":"google.golang.org/protobuf/internal/version: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"google.golang.org/protobuf/internal/version","Action":"build-fail"}
+{"ImportPath":"golang.org/x/net/internal/timeseries","Action":"build-output","Output":"golang.org/x/net/internal/timeseries: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"golang.org/x/net/internal/timeseries","Action":"build-fail"}
+{"ImportPath":"text/tabwriter","Action":"build-output","Output":"text/tabwriter: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"text/tabwriter","Action":"build-fail"}
+{"ImportPath":"google.golang.org/grpc/backoff","Action":"build-output","Output":"google.golang.org/grpc/backoff: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"google.golang.org/grpc/backoff","Action":"build-fail"}
+{"ImportPath":"google.golang.org/grpc/serviceconfig","Action":"build-output","Output":"google.golang.org/grpc/serviceconfig: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"google.golang.org/grpc/serviceconfig","Action":"build-fail"}
+{"ImportPath":"google.golang.org/grpc/balancer/pickfirst/internal","Action":"build-output","Output":"google.golang.org/grpc/balancer/pickfirst/internal: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"google.golang.org/grpc/balancer/pickfirst/internal","Action":"build-fail"}
+{"ImportPath":"google.golang.org/grpc/encoding/internal","Action":"build-output","Output":"google.golang.org/grpc/encoding/internal: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"google.golang.org/grpc/encoding/internal","Action":"build-fail"}
+{"ImportPath":"google.golang.org/grpc/internal/buffer","Action":"build-output","Output":"google.golang.org/grpc/internal/buffer: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"google.golang.org/grpc/internal/buffer","Action":"build-fail"}
+{"ImportPath":"google.golang.org/grpc/internal/idle","Action":"build-output","Output":"google.golang.org/grpc/internal/idle: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"google.golang.org/grpc/internal/idle","Action":"build-fail"}
+{"ImportPath":"google.golang.org/grpc/internal/transport/internal","Action":"build-output","Output":"google.golang.org/grpc/internal/transport/internal: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"google.golang.org/grpc/internal/transport/internal","Action":"build-fail"}
+{"ImportPath":"google.golang.org/grpc/keepalive","Action":"build-output","Output":"google.golang.org/grpc/keepalive: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"google.golang.org/grpc/keepalive","Action":"build-fail"}
+{"ImportPath":"google.golang.org/grpc/internal/resolver/dns/internal","Action":"build-output","Output":"google.golang.org/grpc/internal/resolver/dns/internal: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"google.golang.org/grpc/internal/resolver/dns/internal","Action":"build-fail"}
+{"ImportPath":"golang.org/x/crypto/cryptobyte/asn1","Action":"build-output","Output":"golang.org/x/crypto/cryptobyte/asn1: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"golang.org/x/crypto/cryptobyte/asn1","Action":"build-fail"}
+{"ImportPath":"golang.org/x/crypto/hkdf","Action":"build-output","Output":"golang.org/x/crypto/hkdf: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"golang.org/x/crypto/hkdf","Action":"build-fail"}
+{"ImportPath":"google.golang.org/api/internal/credentialstype","Action":"build-output","Output":"google.golang.org/api/internal/credentialstype: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"google.golang.org/api/internal/credentialstype","Action":"build-fail"}
+{"ImportPath":"cloud.google.com/go/auth/internal/compute","Action":"build-output","Output":"cloud.google.com/go/auth/internal/compute: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"cloud.google.com/go/auth/internal/compute","Action":"build-fail"}
+{"ImportPath":"go.opentelemetry.io/otel/attribute/internal","Action":"build-output","Output":"go.opentelemetry.io/otel/attribute/internal: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"go.opentelemetry.io/otel/attribute/internal","Action":"build-fail"}
+{"ImportPath":"google.golang.org/api/internal/third_party/uritemplates","Action":"build-output","Output":"google.golang.org/api/internal/third_party/uritemplates: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"google.golang.org/api/internal/third_party/uritemplates","Action":"build-fail"}
+{"ImportPath":"github.com/googleapis/gax-go/v2/callctx","Action":"build-output","Output":"github.com/googleapis/gax-go/v2/callctx: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/googleapis/gax-go/v2/callctx","Action":"build-fail"}
+{"ImportPath":"github.com/googleapis/gax-go/v2/internal","Action":"build-output","Output":"github.com/googleapis/gax-go/v2/internal: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/googleapis/gax-go/v2/internal","Action":"build-fail"}
+{"ImportPath":"github.com/go-logr/logr","Action":"build-output","Output":"github.com/go-logr/logr: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/go-logr/logr","Action":"build-fail"}
+{"ImportPath":"go.opentelemetry.io/auto/sdk/internal/telemetry","Action":"build-output","Output":"go.opentelemetry.io/auto/sdk/internal/telemetry: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"go.opentelemetry.io/auto/sdk/internal/telemetry","Action":"build-fail"}
+{"ImportPath":"go.opentelemetry.io/otel/codes","Action":"build-output","Output":"go.opentelemetry.io/otel/codes: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"go.opentelemetry.io/otel/codes","Action":"build-fail"}
+{"ImportPath":"go.opentelemetry.io/otel/trace/embedded","Action":"build-output","Output":"go.opentelemetry.io/otel/trace/embedded: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"go.opentelemetry.io/otel/trace/embedded","Action":"build-fail"}
+{"ImportPath":"go.opentelemetry.io/otel/trace/internal/telemetry","Action":"build-output","Output":"go.opentelemetry.io/otel/trace/internal/telemetry: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"go.opentelemetry.io/otel/trace/internal/telemetry","Action":"build-fail"}
+{"ImportPath":"go.opentelemetry.io/otel/internal/errorhandler","Action":"build-output","Output":"go.opentelemetry.io/otel/internal/errorhandler: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"go.opentelemetry.io/otel/internal/errorhandler","Action":"build-fail"}
+{"ImportPath":"go.opentelemetry.io/otel/metric/embedded","Action":"build-output","Output":"go.opentelemetry.io/otel/metric/embedded: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"go.opentelemetry.io/otel/metric/embedded","Action":"build-fail"}
+{"ImportPath":"go.opentelemetry.io/otel/internal/baggage","Action":"build-output","Output":"go.opentelemetry.io/otel/internal/baggage: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"go.opentelemetry.io/otel/internal/baggage","Action":"build-fail"}
+{"ImportPath":"golang.org/x/time/rate","Action":"build-output","Output":"golang.org/x/time/rate: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"golang.org/x/time/rate","Action":"build-fail"}
+{"ImportPath":"github.com/felixge/httpsnoop","Action":"build-output","Output":"github.com/felixge/httpsnoop: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/felixge/httpsnoop","Action":"build-fail"}
+{"ImportPath":"go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp/internal/request","Action":"build-output","Output":"go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp/internal/request: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp/internal/request","Action":"build-fail"}
+{"ImportPath":"google.golang.org/grpc/internal/xds/clients","Action":"build-output","Output":"google.golang.org/grpc/internal/xds/clients: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"google.golang.org/grpc/internal/xds/clients","Action":"build-fail"}
+{"ImportPath":"google.golang.org/api/googleapi/transport","Action":"build-output","Output":"google.golang.org/api/googleapi/transport: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"google.golang.org/api/googleapi/transport","Action":"build-fail"}
+{"ImportPath":"github.com/gorilla/websocket","Action":"build-output","Output":"github.com/gorilla/websocket: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/gorilla/websocket","Action":"build-fail"}
+{"ImportPath":"github.com/golang-jwt/jwt/v5","Action":"build-output","Output":"github.com/golang-jwt/jwt/v5: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/golang-jwt/jwt/v5","Action":"build-fail"}
+{"ImportPath":"github.com/bestruirui/octopus/internal/utils/shutdown","Action":"build-output","Output":"github.com/bestruirui/octopus/internal/utils/shutdown: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/bestruirui/octopus/internal/utils/shutdown","Action":"build-fail"}
+{"ImportPath":"github.com/spf13/cobra","Action":"build-output","Output":"github.com/spf13/cobra: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"github.com/spf13/cobra","Action":"build-fail"}
+{"ImportPath":"time/tzdata","Action":"build-output","Output":"time/tzdata: /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/compile: open /dev/null: no such file or directory\n"}
+{"ImportPath":"time/tzdata","Action":"build-fail"}
+go: error obtaining buildID for /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.10.linux-arm64/pkg/tool/linux_arm64/vet: open /dev/null: no such file or directory

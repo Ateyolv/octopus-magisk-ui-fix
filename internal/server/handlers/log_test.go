@@ -9,7 +9,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func TestLogRoutesRegisterWithoutConflicts(t *testing.T) {
+func TestRoutesRegisterWithoutConflicts(t *testing.T) {
 	engine := gin.New()
 	if err := router.RegisterAll(engine); err != nil {
 		t.Fatal(err)
@@ -27,6 +27,8 @@ func TestLogRoutesRegisterWithoutConflicts(t *testing.T) {
 		"POST /api/v1/log/stop/:id",
 		"POST /api/v1/log/stop/:id/:round",
 		"POST /api/v1/log/:id/:round/stop",
+		"POST /v1/images/generations",
+		"POST /v1/images/edits",
 	} {
 		if !registered[route] {
 			t.Errorf("missing route %s", route)

@@ -9,7 +9,7 @@ export type Page = 'home' | 'channel' | 'group' | 'model' | 'probe' | 'log' | 's
 // NavItem 描述导航按钮使用的页面标识、文案和图标。
 type NavItem = { id: Page; label: string; icon: LucideIcon };
 
-// NAV_ITEMS 是桌面和移动导航共用的固定导航定义。
+// NAV_ITEMS 是窄屏底部导航与平板侧边导航共用的固定定义。
 export const NAV_ITEMS: NavItem[] = [
     { id: 'home', label: 'Home', icon: Home },
     { id: 'channel', label: 'Channel', icon: Radio },
@@ -19,25 +19,17 @@ export const NAV_ITEMS: NavItem[] = [
     { id: 'setting', label: 'Setting', icon: Settings },
 ];
 
-const NAV_ORDER: Page[] = NAV_ITEMS.map((item) => item.id); // NAV_ORDER 用于计算页面名称滚动方向。
-
 interface AppState {
     currentPage: Page; // 当前选中的固定页面。
-    direction: number; // 页面名称切换时的滚动方向。
     setCurrentPage: (page: Page) => void; // 切换当前页面。
 }
 
-// useAppStore 保存应用当前页面及页面名称切换方向。
+// useAppStore 保存应用当前页面。
 export const useAppStore = create<AppState>()(
     persist(
-        (set, get) => ({
+        (set) => ({
             currentPage: 'home',
-            direction: 0,
-            setCurrentPage: (page) => {
-                const currentIndex = NAV_ORDER.indexOf(get().currentPage);
-                const nextIndex = NAV_ORDER.indexOf(page);
-                set({ currentPage: page, direction: nextIndex > currentIndex ? 1 : -1 });
-            },
+            setCurrentPage: (page) => set({ currentPage: page }),
         }),
         {
             name: 'nav-storage',
@@ -45,7 +37,6 @@ export const useAppStore = create<AppState>()(
                 const persisted = persistedState as Partial<AppState>;
                 return {
                     ...currentState,
-                    ...persisted,
                     currentPage: persisted.currentPage === 'model' ? 'setting' : (persisted.currentPage ?? currentState.currentPage),
                 };
             },

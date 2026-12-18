@@ -285,6 +285,7 @@
         "info": {
             "title": "Version Info",
             "currentVersion": "Current Version",
+            "magiskManagedUpdate": "Updates are managed by the Magisk module.",
             "latestVersion": "Latest Version",
             "github": "GitHub Repository",
             "unknown": "Unknown",
@@ -300,6 +301,11 @@
         },
         "log": {
             "title": "Log Settings",
+            "enabled": {
+                "label": "Enable request logs",
+                "description": "Request state and request/response bodies are kept in memory while enabled; up to 50 completed entries are retained. Turning it off stops logging new requests. Requests already in flight follow their start-time setting; existing history must be cleared manually."
+            },
+            "toggleFailed": "Failed to save log setting",
             "clear": {
                 "label": "Clear History Logs",
                 "button": "Clear",
@@ -372,6 +378,7 @@
         },
         "form": {
             "name": "Group Name",
+            "helpLabel": "View help",
             "mode": "Routing Mode",
             "modeHint": "Manual fixes one member; failover follows member order and switches on failures",
             "manual": "Manual",

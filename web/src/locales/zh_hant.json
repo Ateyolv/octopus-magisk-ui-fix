@@ -284,7 +284,8 @@
         },
         "info": {
             "title": "版本資訊",
-            "currentVersion": "當前版本",
+            "currentVersion": "目前版本",
+            "magiskManagedUpdate": "此安裝包由 Magisk 管理更新。",
             "latestVersion": "最新版本",
             "github": "GitHub 倉庫",
             "unknown": "未知",
@@ -300,6 +301,11 @@
         },
         "log": {
             "title": "日誌設定",
+            "enabled": {
+                "label": "啟用請求日誌",
+                "description": "開啟時在記憶體中保留請求狀態及請求/回應正文，已完成記錄最多 50 條。關閉後新請求不再記錄；切換前已開始的請求仍按原設定完成記錄，既有歷史需手動清空。"
+            },
+            "toggleFailed": "日誌開關儲存失敗",
             "clear": {
                 "label": "清空歷史日誌",
                 "button": "清空",
@@ -372,6 +378,7 @@
         },
         "form": {
             "name": "分組名稱",
+            "helpLabel": "查看幫助",
             "mode": "路由模式",
             "modeHint": "手動固定選中成員；故障轉移按成員順序並在失敗時切換",
             "manual": "手動",

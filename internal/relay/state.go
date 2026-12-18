@@ -64,6 +64,7 @@ type RequestState struct {
 	requestBody   string
 	responseBody  string
 	apiKeyID      int
+	captureLog    bool // 请求开始时是否启用诊断日志; 关闭时仍保留活动状态以支持主动取消。
 	finalized     bool // 终态与请求级统计只能定稿一次。
 	requestCtx    context.Context
 	requestCancel context.CancelFunc
@@ -86,6 +87,15 @@ var (
 
 // newRequestState 分配请求 ID 并登记初始运行状态; 返回的记录是本请求后续全部状态写入的入口。
 func newRequestState(ctx context.Context, modelName, reasoningEffort string, groupID int, protocol model.Protocol, body string, apiKeyID int) *RequestState {
+	captureLog, err := op.SettingGetBool(model.SettingKeyRequestLogEnabled)
+	if err != nil {
+		captureLog = true // 未初始化设置时保持旧版行为, 不意外丢失诊断日志。
+	}
+	return newRequestStateWithCapture(ctx, modelName, reasoningEffort, groupID, protocol, body, apiKeyID, captureLog)
+}
+
+// newRequestStateWithCapture 将日志策略固定在请求开始时, 关停日志不会改变正在处理的请求语义。
+func newRequestStateWithCapture(ctx context.Context, modelName, reasoningEffort string, groupID int, protocol model.Protocol, body string, apiKeyID int, captureLog bool) *RequestState {
 	requestCtx, requestCancel := context.WithCancel(ctx)
 	mu.Lock()
 	defer mu.Unlock()
@@ -98,14 +108,17 @@ func newRequestState(ctx context.Context, modelName, reasoningEffort string, gro
 		ReasoningEffort: reasoningEffort,
 		Protocol:        protocol,
 		GroupID:         groupID,
-		requestBody:     body,
 		apiKeyID:        apiKeyID,
+		captureLog:      captureLog,
 		requestCtx:      requestCtx,
 		requestCancel:   requestCancel,
 	}
-	// 登记时保存名称快照, 查询失败时留空。
-	if apiKey, err := op.APIKeyGet(apiKeyID, ctx); err == nil {
-		request.APIKeyName = apiKey.Name
+	if captureLog {
+		request.requestBody = body
+		// 登记时保存名称快照, 查询失败时留空。
+		if apiKey, err := op.APIKeyGet(apiKeyID, ctx); err == nil {
+			request.APIKeyName = apiKey.Name
+		}
 	}
 	requests[request.ID] = request
 	publishRequestLocked(request)
@@ -146,7 +159,7 @@ func (r *RequestState) finishRound(errText string) {
 // appendRetryErrorLocked 把本轮失败追加进历史, 同一轮的相同失败只记一次, 超出 maxRetryErrors 时丢弃最旧的。
 // 每次都换用新数组而不是原地追加: 已发布的状态快照与请求状态共享同一份底层数组, 原地追加会改写历史快照。
 func (r *RequestState) appendRetryErrorLocked(errText string) {
-	if errText == "" {
+	if !r.captureLog || errText == "" {
 		return
 	}
 	failure := RetryError{Round: r.Round, TargetChannelKey: r.TargetChannelKey, TargetModel: r.TargetModel, Error: errText}
@@ -172,6 +185,9 @@ func (r *RequestState) failSelection(reason string) {
 func (r *RequestState) addOutput() {
 	mu.Lock()
 	defer mu.Unlock()
+	if !r.captureLog {
+		return
+	}
 
 	r.OutputChars++
 	if time.Since(r.lastPublish) >= outputPublishInterval {
@@ -264,7 +280,9 @@ func (r *RequestState) markSucceeded(responseBody string, usage *llm.Usage) {
 
 	r.Status = StatusSuccess
 	r.Error = ""
-	r.responseBody = responseBody
+	if r.captureLog {
+		r.responseBody = responseBody
+	}
 	r.finishLocked(usage)
 }
 
@@ -283,7 +301,7 @@ func (r *RequestState) markFailed(err error, responseBody string, usage *llm.Usa
 		r.Status = StatusFailed
 		r.Error = err.Error()
 	}
-	if responseBody != "" {
+	if r.captureLog && responseBody != "" {
 		r.responseBody = responseBody
 	}
 	r.finishLocked(usage)
@@ -299,7 +317,7 @@ func (r *RequestState) markCanceled(err error, responseBody string, usage *llm.U
 
 	r.Status = StatusCanceled
 	r.Error = err.Error()
-	if responseBody != "" {
+	if r.captureLog && responseBody != "" {
 		r.responseBody = responseBody
 	}
 	r.finishLocked(usage)
@@ -337,6 +355,10 @@ func (r *RequestState) finishLocked(usage *llm.Usage) {
 		op.StatsGroupUpdate(r.GroupID, metrics)
 	}
 	publishRequestLocked(r)
+	if !r.captureLog {
+		delete(requests, r.ID)
+		return
+	}
 
 	finished := 0
 	oldest := uint64(0)
@@ -381,6 +403,9 @@ func usageMetrics(modelName string, usage *llm.Usage) model.StatsMetrics {
 
 // publishRequestLocked 非阻塞发布最新请求状态, 连接拥塞时关闭它并交给客户端重连获取全量快照; 调用方必须持有锁。
 func publishRequestLocked(request *RequestState) {
+	if !request.captureLog {
+		return
+	}
 	for stream := range watchers {
 		select {
 		case stream <- *request:
@@ -402,7 +427,9 @@ func OpenRequestStream() ([]RequestState, chan RequestState) {
 
 	snapshot := make([]RequestState, 0, len(requests))
 	for _, request := range requests {
-		snapshot = append(snapshot, *request)
+		if request.captureLog {
+			snapshot = append(snapshot, *request)
+		}
 	}
 	sort.Slice(snapshot, func(i, j int) bool { return snapshot[i].ID > snapshot[j].ID })
 	return snapshot, stream

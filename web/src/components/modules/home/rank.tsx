@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowUp, TrendingUp } from 'lucide-react';
+import { useMemo } from 'react';
 import { useTranslations } from 'use-intl';
 import { useChannelStatsByPeriod } from '@/api/channel';
 import { PERIOD_DAYS, useHomeViewStore, type MetricKey, type RankSort } from './store';
@@ -43,10 +44,10 @@ function RankCard({
     const t = useTranslations('home.rank');
     const tMetric = useTranslations('home.metric');
     const sortField = sort.key === 'cost' ? 'total_cost' : sort.key === 'count' ? 'request_count' : 'total_token';
-    const ranked = [...items].sort((a, b) => {
+    const ranked = useMemo(() => [...items].sort((a, b) => {
         const diff = b.formatted[sortField].raw - a.formatted[sortField].raw;
         return sort.desc ? diff : -diff;
-    });
+    }), [items, sort.desc, sortField]);
 
     // 点同一列翻转方向, 点别的列换成那一列并回到由大到小。
     const toggleSort = (key: MetricKey) => {
@@ -158,23 +159,23 @@ export function Rank() {
     const groupRankSort = useHomeViewStore((state) => state.groupRankSort);
     const setGroupRankSort = useHomeViewStore((state) => state.setGroupRankSort);
 
-    const channelItems: RankItem[] = (channelStats ?? []).map((channel) => ({
+    const channelItems = useMemo<RankItem[]>(() => (channelStats ?? []).map((channel) => ({
         id: `channel-${channel.channel_id}`,
         name: channel.channel_name,
         blurName: true,
         formatted: channel.formatted,
-    }));
+    })), [channelStats]);
 
     // 分组榜直接读按请求归属的分组统计: 同一渠道同一模型多把 Key 只记实际打到该组的请求,
     // 同一上游模型被多个分组引用时各记各的, 不再按成员复制渠道模型总量。
-    const groupItems: RankItem[] = (groupStats ?? []).map((group) => ({
+    const groupItems = useMemo<RankItem[]>(() => (groupStats ?? []).map((group) => ({
         id: `group-${group.group_id}`,
         name: group.group_name,
         formatted: group.formatted,
-    }));
+    })), [groupStats]);
 
     return (
-        <div className="grid grid-cols-1 @3xl/home:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 @4xl/home:grid-cols-2">
             <RankCard
                 title={t('channel')}
                 items={channelItems}

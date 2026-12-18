@@ -118,7 +118,7 @@ export function StatsChart() {
                         }}
                     />
                     <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" />} />
-                    <Area type="monotone" dataKey="value" stroke={chartColor} fill={`url(#${gradientId})`} />
+                    <Area type="linear" dataKey="value" stroke={chartColor} fill={`url(#${gradientId})`} isAnimationActive={false} />
                 </AreaChart>
             </ChartContainer>
         </div>

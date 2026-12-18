@@ -96,7 +96,7 @@ export function Total() {
     ];
 
     return (
-        <div className="grid grid-cols-1 @xl/home:grid-cols-2 @3xl/home:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 gap-4 @xl/home:grid-cols-2">
             {cards.map((card) => (
                 <section
                     key={card.title}

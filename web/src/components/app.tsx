@@ -1,10 +1,8 @@
 import { lazy, Suspense, useDeferredValue, useEffect, useState, type ReactNode } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { AnimatePresence, motion } from 'motion/react';
 import { useAuth } from '@/api/user';
 import {
     apiKeyDashboardStatsQueryOptions,
-    apiKeyListQueryOptions,
     channelStatsQueryOptions,
     groupListQueryOptions,
     modelListQueryOptions,
@@ -53,6 +51,7 @@ export function AppContainer() {
     const authMode = isAPIKeyAuth ? 'apikey' : 'user'; // authMode 区分两种认证模式各自需要的初始 API。
     const [readyMode, setReadyMode] = useState<string | null>(null); // readyMode 记录已完成初始请求的认证模式。
     const currentPage = useAppStore((state) => state.currentPage);
+    const [initialPage] = useState(currentPage);
     // visibleItem 延迟提交页面切换，等待 lazy 模块在 Suspense 中准备完成。
     const visibleItem = useDeferredValue(currentPage);
     // 认证模式与已完成的模式不一致时仍需等待，避免退出登录后残留的完成标记让应用提前渲染。
@@ -63,19 +62,31 @@ export function AppContainer() {
 
         let cancelled = false;
 
-        const requests = isAPIKeyAuth
-            ? [
-                queryClient.fetchQuery(apiKeyDashboardStatsQueryOptions),
-            ]
-            : [
-                queryClient.fetchQuery(apiKeyListQueryOptions),
-                queryClient.fetchQuery(channelStatsQueryOptions),
-                queryClient.fetchQuery(groupListQueryOptions),
-                queryClient.fetchQuery(modelListQueryOptions),
-                queryClient.fetchQuery(statsDailyQueryOptions),
-                queryClient.fetchQuery(statsHourlyQueryOptions),
-                queryClient.fetchQuery(statsTotalQueryOptions),
-            ];
+        let requests: Promise<unknown>[];
+        if (isAPIKeyAuth) {
+            requests = [queryClient.fetchQuery(apiKeyDashboardStatsQueryOptions)];
+        } else {
+            switch (initialPage) {
+                case 'home':
+                    requests = [
+                        queryClient.fetchQuery(statsDailyQueryOptions),
+                        queryClient.fetchQuery(statsHourlyQueryOptions),
+                        queryClient.fetchQuery(statsTotalQueryOptions),
+                    ];
+                    break;
+                case 'channel':
+                    requests = [queryClient.fetchQuery(channelStatsQueryOptions)];
+                    break;
+                case 'group':
+                    requests = [queryClient.fetchQuery(groupListQueryOptions)];
+                    break;
+                case 'model':
+                    requests = [queryClient.fetchQuery(modelListQueryOptions)];
+                    break;
+                default:
+                    requests = [];
+            }
+        }
 
         void Promise.all(requests).then(() => {
             if (!cancelled) setReadyMode(authMode);
@@ -88,7 +99,7 @@ export function AppContainer() {
             cancelled = true;
             setReadyMode(null);
         };
-    }, [authMode, authLoading, isAPIKeyAuth, isAuthenticated, queryClient]);
+    }, [authMode, authLoading, initialPage, isAPIKeyAuth, isAuthenticated, queryClient]);
 
     if (authLoading) return null;
 
@@ -127,35 +138,15 @@ export function AppContainer() {
         >
             <Suspense fallback={null}>
                 <InitialLoadingGate>
-                    <AnimatePresence mode="sync">
-                        <motion.div
-                            key={visibleItem}
-                            initial={{ opacity: 0, scale: 0.8 }}
-                            animate={{
-                                opacity: 1,
-                                scale: 1,
-                                transition: {
-                                    duration: 0.5,
-                                    ease: [0.16, 1, 0.3, 1],
-                                    delay: 0.1,
-                                },
-                            }}
-                            exit={{
-                                opacity: 0,
-                                scale: 0.98,
-                                transition: { duration: 0.25 },
-                            }}
-                            className="absolute inset-0 min-h-0 overflow-hidden"
-                        >
-                            {visibleItem === 'home' && <Home />}
-                            {visibleItem === 'channel' && <Channel />}
-                            {visibleItem === 'group' && <Group />}
-                            {visibleItem === 'model' && <Model />}
-                            {visibleItem === 'probe' && <ScheduledProbe />}
-                            {visibleItem === 'log' && <Log />}
-                            {visibleItem === 'setting' && <Setting />}
-                        </motion.div>
-                    </AnimatePresence>
+                    <div key={visibleItem} className="absolute inset-0 min-h-0 overflow-hidden">
+                        {visibleItem === 'home' && <Home />}
+                        {visibleItem === 'channel' && <Channel />}
+                        {visibleItem === 'group' && <Group />}
+                        {visibleItem === 'model' && <Model />}
+                        {visibleItem === 'probe' && <ScheduledProbe />}
+                        {visibleItem === 'log' && <Log />}
+                        {visibleItem === 'setting' && <Setting />}
+                    </div>
                 </InitialLoadingGate>
             </Suspense>
         </AppShell>

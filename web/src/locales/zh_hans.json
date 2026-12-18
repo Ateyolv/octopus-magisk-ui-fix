@@ -285,6 +285,7 @@
         "info": {
             "title": "版本信息",
             "currentVersion": "当前版本",
+            "magiskManagedUpdate": "此安装包由 Magisk 管理更新。",
             "latestVersion": "最新版本",
             "github": "GitHub 仓库",
             "unknown": "未知",
@@ -300,6 +301,11 @@
         },
         "log": {
             "title": "日志设置",
+            "enabled": {
+                "label": "启用请求日志",
+                "description": "开启时在内存中保留请求状态及请求/响应正文，已完成记录最多 50 条。关闭后新请求不再记日志；切换前已开始的请求仍按原设置完成记录，已有历史需手动清空。"
+            },
+            "toggleFailed": "日志开关保存失败",
             "clear": {
                 "label": "清空历史日志",
                 "button": "清空",
@@ -372,6 +378,7 @@
         },
         "form": {
             "name": "分组名称",
+            "helpLabel": "查看帮助",
             "mode": "路由模式",
             "modeHint": "手动固定选中成员；故障转移按成员顺序并在失败时切换",
             "manual": "手动",
