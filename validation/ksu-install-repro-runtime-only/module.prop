@@ -1,6 +1,0 @@
-id=octopus
-name=Octopus API Hub
-version=v0.13.17.1
-versionCode=130171
-author=xiaocqaq / community packaging
-description=Octopus ARM64 service-only module

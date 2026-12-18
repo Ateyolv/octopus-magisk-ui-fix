@@ -1,2 +1,0 @@
-error obtaining VCS status: open /dev/null: no such file or directory
-	Use -buildvcs=false to disable VCS stamping.

@@ -87,9 +87,6 @@ jobs:
         # 此格式同时匹配 internal/conf/banner.go formatDate 的 "2006-01-02T15:04:05Z" 布局。
         run: echo "build-time=$(date -u '+%Y-%m-%dT%H:%M:%SZ')" >> "$GITHUB_OUTPUT"
 
-      - name: Update price
-        run: python3 scripts/updatePrice.py
-
       - name: Build
         run: bash scripts/build.sh
 

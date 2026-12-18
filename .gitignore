@@ -7,3 +7,14 @@ static/out/*
 .idea/
 .codegraph/
 /.probe-test/
+
+# Generated validation/build output (keep source reports and license data).
+__pycache__/
+*.pyc
+packaging/magisk/bin/octopus
+packaging/magisk/test-results/
+packaging/tests/results-full-*/
+validation/ksu-install-repro*/
+validation/*.log
+validation/build-*-status.json
+validation/cc-null-probes.jsonl

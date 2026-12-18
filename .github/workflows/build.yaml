@@ -43,8 +43,5 @@ jobs:
         with:
           python-version: '3.13'
 
-      - name: Update price
-        run: python3 scripts/updatePrice.py
-
       - name: Build backend
         run: go build -trimpath -tags=jsoniter .
