@@ -15,6 +15,9 @@ export VITE_GITHUB_REPO=https://github.com/xiaocqaq/octopus
 pnpm --dir web install --frozen-lockfile
 pnpm --dir web run build
 mkdir -p packaging/magisk/bin build
+OUTPUT_BINARY=${OCTOPUS_BINARY_OUT:-packaging/magisk/bin/octopus}
+case "$OUTPUT_BINARY" in /*) ;; *) OUTPUT_BINARY="$ROOT/$OUTPUT_BINARY" ;; esac
+mkdir -p "$(dirname -- "$OUTPUT_BINARY")"
 case "$(uname -m)" in
     aarch64|arm64)
         export CC="$ROOT/packaging/android-cc.sh"
@@ -30,7 +33,7 @@ if [ ! -c /dev/null ]; then
     export OCTOPUS_REAL_CC="$CC"
     export CC="$ROOT/packaging/cc-discard.py"
 fi
-GOOS=android GOARCH=arm64 CGO_ENABLED=1 GOMAXPROCS=2 "$GO" build -p 2     -trimpath -tags=jsoniter -buildmode=pie     -ldflags="-s -w -X github.com/bestruirui/octopus/internal/conf.Version=$VITE_APP_VERSION -X github.com/bestruirui/octopus/internal/conf.Commit=$BUILD_COMMIT -X github.com/bestruirui/octopus/internal/conf.Repo=$VITE_GITHUB_REPO"     -o packaging/magisk/bin/octopus .
-sha256sum packaging/magisk/bin/octopus
+GOOS=android GOARCH=arm64 CGO_ENABLED=1 GOMAXPROCS=2 "$GO" build -p 2     -trimpath -tags=jsoniter -buildmode=pie     -ldflags="-s -w -X github.com/bestruirui/octopus/internal/conf.Version=$VITE_APP_VERSION -X github.com/bestruirui/octopus/internal/conf.Commit=$BUILD_COMMIT -X github.com/bestruirui/octopus/internal/conf.Repo=$VITE_GITHUB_REPO"     -o "$OUTPUT_BINARY" .
+sha256sum "$OUTPUT_BINARY"
 printf '%s
 ' 'Android binary built. Run the acceptance tests before packaging a distributable module.'
